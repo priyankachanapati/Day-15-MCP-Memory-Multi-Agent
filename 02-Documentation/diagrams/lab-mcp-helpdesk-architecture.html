@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}text{font-family:Arial,Helvetica,sans-serif}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="1000" height="520" fill="#fff"/>
+<text x="500" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Main lab – helpdesk tools as an authenticated MCP server</text>
+<!-- client -->
+<rect x="15" y="55" width="275" height="440" rx="10" fill="#eef3fb" stroke="#4a6fa5" stroke-width="2"/>
+<text x="152" y="82" text-anchor="middle" font-size="15" font-weight="bold">MCP host: Day 14 agent</text>
+<g font-size="12"><text x="152" y="104" text-anchor="middle">GroqModel gpt-oss-120b · max 6 steps</text>
+<text x="152" y="122" text-anchor="middle">false-success guard (Day 14)</text>
+<text x="152" y="140" text-anchor="middle">short-term memory + compaction</text>
+<text x="152" y="158" text-anchor="middle">(last 2 turns + running summary)</text></g>
+<rect x="35" y="175" width="235" height="80" rx="7" fill="#fff" stroke="#4a6fa5"/>
+<text x="152" y="198" text-anchor="middle" font-size="13" font-weight="bold">McpToolBackend (ClientSession)</text>
+<text x="152" y="217" text-anchor="middle" font-size="12">tools/list → function schemas</text>
+<text x="152" y="235" text-anchor="middle" font-size="12">tools/call → untrusted observation</text>
+<rect x="35" y="270" width="235" height="80" rx="7" fill="#fff" stroke="#4a6fa5"/>
+<text x="152" y="293" text-anchor="middle" font-size="13" font-weight="bold">ElicitationBridge</text>
+<text x="152" y="312" text-anchor="middle" font-size="12">Day 14 approver: approved → accept</text>
+<text x="152" y="330" text-anchor="middle" font-size="12">denied → decline · none → cancel</text>
+<text x="152" y="380" text-anchor="middle" font-size="12">Also tested with: MCP Inspector</text>
+<text x="152" y="398" text-anchor="middle" font-size="12">(web UI shows the approval dialog)</text>
+<text x="152" y="440" text-anchor="middle" font-size="12" fill="#666">Authorization: Bearer &lt;token&gt;</text>
+<text x="152" y="458" text-anchor="middle" font-size="12" fill="#666">(random per run, never logged)</text>
+<!-- arrows -->
+<line x1="270" y1="215" x2="345" y2="215" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="307" y="205" text-anchor="middle" font-size="11">HTTP /mcp</text>
+<line x1="345" y1="310" x2="272" y2="310" stroke="#a33" stroke-width="2" marker-end="url(#a)"/>
+<text x="307" y="300" text-anchor="middle" font-size="11" fill="#a33">elicitation</text>
+<!-- server -->
+<rect x="345" y="55" width="400" height="440" rx="10" fill="#f3faf0" stroke="#4a8a3a" stroke-width="2"/>
+<text x="545" y="82" text-anchor="middle" font-size="15" font-weight="bold">MCP server it-helpdesk (FastMCP, streamable HTTP)</text>
+<g font-size="12">
+<rect x="365" y="95" width="360" height="40" rx="6" fill="#fff" stroke="#4a8a3a"/><text x="545" y="112" text-anchor="middle" font-weight="bold">1 Authentication</text><text x="545" y="128" text-anchor="middle">bearer token (SHA-256, constant-time) · else HTTP 401</text>
+<rect x="365" y="142" width="360" height="40" rx="6" fill="#fff" stroke="#4a8a3a"/><text x="545" y="159" text-anchor="middle" font-weight="bold">2 Authorization (least privilege)</text><text x="545" y="175" text-anchor="middle">scope per tool · tools/list filtered by scope</text>
+<rect x="365" y="189" width="360" height="40" rx="6" fill="#fff" stroke="#4a8a3a"/><text x="545" y="206" text-anchor="middle" font-weight="bold">3 Input validation</text><text x="545" y="222" text-anchor="middle">JSON Schema + Day 14 Pydantic models</text>
+<rect x="365" y="236" width="360" height="40" rx="6" fill="#fff" stroke="#4a8a3a"/><text x="545" y="253" text-anchor="middle" font-weight="bold">4 Ownership</text><text x="545" y="269" text-anchor="middle">own tickets only · requester = token user</text>
+<rect x="365" y="283" width="360" height="40" rx="6" fill="#fdecec" stroke="#a33"/><text x="545" y="300" text-anchor="middle" font-weight="bold">5 Human approval (create_ticket)</text><text x="545" y="316" text-anchor="middle">elicitation; only accept + approve=true runs; 120 s timeout</text>
+<rect x="365" y="330" width="360" height="40" rx="6" fill="#fff" stroke="#4a8a3a"/><text x="545" y="347" text-anchor="middle" font-weight="bold">6 Output</text><text x="545" y="363" text-anchor="middle">output schema check · returned as untrusted data</text>
+<text x="545" y="395" text-anchor="middle">audit log (JSONL): every call, decision, executed yes/no</text>
+<text x="545" y="430" text-anchor="middle" font-weight="bold">search_kb · kb:read     get_ticket · tickets:read</text>
+<text x="545" y="450" text-anchor="middle" font-weight="bold">create_ticket · tickets:write (destructive)</text>
+<text x="545" y="475" text-anchor="middle" fill="#666">tokens: agent (all 3) · read-only (2 read tools) · a.kumar</text>
+</g>
+<!-- backends -->
+<line x1="745" y1="160" x2="790" y2="160" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="745" y1="360" x2="790" y2="360" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="790" y="95" width="195" height="130" rx="10" fill="#fdf6ec" stroke="#b07b2c" stroke-width="2"/>
+<text x="887" y="120" text-anchor="middle" font-size="14" font-weight="bold">Day 13 RAG v2</text>
+<g font-size="12"><text x="887" y="142" text-anchor="middle">hybrid: MiniLM dense</text><text x="887" y="160" text-anchor="middle">+ BM25, RRF fusion</text><text x="887" y="178" text-anchor="middle">no reranker · 4 chunks</text><text x="887" y="196" text-anchor="middle">gate: dense sim ≥ 0.25</text></g>
+<rect x="790" y="295" width="195" height="130" rx="10" fill="#fdf6ec" stroke="#b07b2c" stroke-width="2"/>
+<text x="887" y="320" text-anchor="middle" font-size="14" font-weight="bold">Day 14 mock IT</text>
+<g font-size="12"><text x="887" y="342" text-anchor="middle">MockITBackend</text><text x="887" y="360" text-anchor="middle">typed in/out schemas</text><text x="887" y="378" text-anchor="middle">TCK-1077 holds a</text><text x="887" y="396" text-anchor="middle">prompt injection</text></g>
+</svg></body></html>

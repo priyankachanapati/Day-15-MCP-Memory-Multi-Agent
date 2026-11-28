@@ -290,3 +290,13 @@ def test_summary_prompt_requires_keeping_security_notes():
     from phase2_memory.summarizer import SUMMARY_PROMPT
 
     assert "Security notes are never dropped" in SUMMARY_PROMPT
+
+
+def test_an_empty_summarizer_reply_never_wipes_the_running_summary():
+    replies = iter(["question 1 summary", ""])
+    mem = ShortTermMemory(summarizer=lambda prev, transcript: next(replies), max_turns=1)
+    mem.add_turn(turn(1))
+    mem.add_turn(turn(2))  # summary 1
+    ev = mem.add_turn(turn(3))  # summarizer returns "" (as in lab run 2)
+    assert mem.summary.startswith("question 1 summary") and "question 2" in mem.summary
+    assert "fallback" in ev.reason

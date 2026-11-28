@@ -22,6 +22,7 @@ from .tokens import count_messages, count_text
 Summarizer = Callable[[str, str], str]  # (previous_summary, transcript_of_folded_turns) -> new summary
 
 
+FALLBACK_CHARS = 800
 TOOL_OUTPUT_CHARS = 1200  # was 400 in the official Phase 2 run (see docs): long ticket updates were cut off
 
 
@@ -101,7 +102,14 @@ class ShortTermMemory:
         folded: list[list[dict]] = []
         while self._needs_compaction():
             folded.append(self.turns.pop(0))
-        self.summary = self.summarizer(self.summary, render_turns(folded)).strip()
+        transcript = render_turns(folded)
+        new_summary = (self.summarizer(self.summary, transcript) or "").strip()
+        fallback = not new_summary
+        if fallback:  # never let an empty summarizer reply wipe the memory (seen in lab run 2): keep and append
+            new_summary = (
+                (self.summary + "\n" if self.summary else "") + "Earlier turns (not summarised): " + transcript[:FALLBACK_CHARS]
+            )
+        self.summary = new_summary
         ev = CompactionEvent(
             len(folded),
             before_turns,
@@ -110,7 +118,7 @@ class ShortTermMemory:
             self.history_tokens(),
             count_text(self.summary),
             self.summary,
-            reason,
+            reason + (" (summarizer returned nothing: fallback kept the previous summary)" if fallback else ""),
         )
         self.events.append(ev)
         return ev

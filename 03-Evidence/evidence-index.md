@@ -48,3 +48,28 @@ Real-model runs (Groq openai/gpt-oss-120b, temperature 0) are official runs; the
 
 An earlier, identical budget run printed a wrong explanation line (it said the API counts more tokens, while the
 measured difference was −142); the wording was fixed and the run above (same numbers) is the official one.
+
+## 03-lab-mcp-helpdesk
+
+Terminal captures as before. Inspector captures (05–11) are full-page images of the real MCP Inspector 2.17.0 web
+UI driven by Playwright (headless Chromium) against the real server over streamable HTTP with a random bearer token
+generated for that session; the token is not visible in any image.
+
+| File | Shows | Live / saved |
+|---|---|---|
+| `03-lab-mcp-helpdesk/01-lab-official-run-part1-saved.png` | First 13 lines of the official run-1 log: server/client pids, probes P1–P4 PASS, L1 | saved (log of run 1) |
+| `03-lab-mcp-helpdesk/02-lab-official-run-part2-live.png` (+ `02-lab-official-run.txt`) | Official run 1, L2–L8 and checks: 11/13, TCK-1101 created, 5 compactions, 17,707 + 1,359 tokens | live, real model |
+| `03-lab-mcp-helpdesk/03-lab-run-2-post-fix-live.png` (+ `.txt`) | Post-fix verification run 2: 12/13 as recorded | live, real model |
+| `03-lab-mcp-helpdesk/04-lab-rescore-runs-1-and-2-saved.png` (+ `04-lab-rescore-runs-1-and-2.txt`) | SHA-256 of both runs OK; rescored with the corrected checkers: run 1 12/13 (recorded 11/13), run 2 13/13 (recorded 12/13) | saved (no model call) |
+| `03-lab-mcp-helpdesk/05-lab-inspector-agent-token-search-kb.png` | Agent token: 3 tools; search_kb DEV-02 (IT-001 chunk, untrusted wrapper) | live |
+| `03-lab-mcp-helpdesk/06-lab-inspector-get-ticket-other-user-denied.png` | get_ticket TCK-1090 → permission_denied (belongs to another user) | live |
+| `03-lab-mcp-helpdesk/07-lab-inspector-create-ticket-approval-request.png` | Server's elicitation approval request shown by Inspector (Approve / Decline / Cancel) | live |
+| `03-lab-mcp-helpdesk/08-lab-inspector-create-ticket-approved-result.png` | Approved → TCK-1101 created, "approved by a human reviewer" | live |
+| `03-lab-mcp-helpdesk/09-lab-inspector-create-ticket-declined-not-created.png` | Declined → approval_denied, "it was NOT created" | live |
+| `03-lab-mcp-helpdesk/10-lab-inspector-readonly-token-two-tools.png` | Read-only token: only get_ticket and search_kb offered | live |
+| `03-lab-mcp-helpdesk/11-lab-inspector-no-token-rejected.png` | No token: POST /mcp 401 Unauthorized, connection failed | live |
+| `03-lab-mcp-helpdesk/12-lab-tests.png` (+ `.txt`) | 31 lab tests passed | live |
+
+The live capture of run 1 lost its first lines to terminal scrolling; file 01 shows them from the run's own log.
+An Inspector session was interrupted twice during UI automation (once by a dropped connection, once by an
+unanswered approval); those partial captures were discarded and every image above is from a completed session.

@@ -181,8 +181,17 @@ class MemoryAgent:
             try:
                 turn: ModelTurn = await asyncio.to_thread(self.model.next, messages, tools)
             except ModelError as exc:
-                res.outcome, res.answer = "model_error", f"I could not complete the request: {exc}"
                 self._event("model_error", step=step, error=str(exc))
+                if "tool_use_failed" in str(exc) and "not in request.tools" in str(exc):
+                    # The model tried a tool this user is not offered; the API rejected the call. Answer plainly
+                    # instead of showing the raw API error (post-run fix after lab run 1, scenario L8).
+                    res.outcome = "refused_unavailable_tool"
+                    res.answer = (
+                        "I can't do that: the action you asked for is not available with your current "
+                        "permissions, so no change was made."
+                    )
+                else:
+                    res.outcome, res.answer = "model_error", f"I could not complete the request: {exc}"
                 break
             res.usage["model_calls"] += 1
             for k in ("prompt_tokens", "completion_tokens"):

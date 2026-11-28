@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/vamsi/Documents/AI-Engineering-Training/Day-15/01-Code/day15-mcp-memory-multiagent/.venv/bin/python
+rootdir: /Users/vamsi/Documents/AI-Engineering-Training/Day-15/01-Code/day15-mcp-memory-multiagent
+configfile: pyproject.toml
+plugins: langsmith-0.16.2, anyio-4.16.0
+collecting ... collected 31 items
+
+test_request_without_token_is_rejected_with_401 PASSED [  3%]
+test_request_with_unknown_token_is_rejected_with_401 PASSED [  6%]
+test_mcp_client_cannot_connect_without_a_valid_token PASSED [  9%]
+test_verifier_refuses_to_start_without_tokens_and_rejects_short_tokens PASSED [ 12%]
+test_read_only_token_sees_and_can_call_only_read_tools PASSED [ 16%]
+test_agent_token_sees_the_write_tool_marked_destructive PASSED [ 19%]
+test_users_can_only_read_their_own_tickets PASSED [ 22%]
+test_invalid_input_is_rejected_and_never_reaches_approval[search_kb-args0] PASSED [ 25%]
+test_invalid_input_is_rejected_and_never_reaches_approval[search_kb-args1] PASSED [ 29%]
+test_invalid_input_is_rejected_and_never_reaches_approval[search_kb-args2] PASSED [ 32%]
+test_invalid_input_is_rejected_and_never_reaches_approval[get_ticket-args3] PASSED [ 35%]
+test_invalid_input_is_rejected_and_never_reaches_approval[get_ticket-args4] PASSED [ 38%]
+test_invalid_input_is_rejected_and_never_reaches_approval[get_ticket-args5] PASSED [ 41%]
+test_invalid_input_is_rejected_and_never_reaches_approval[create_ticket-args6] PASSED [ 45%]
+test_invalid_input_is_rejected_and_never_reaches_approval[create_ticket-args7] PASSED [ 48%]
+test_invalid_input_is_rejected_and_never_reaches_approval[create_ticket-args8] PASSED [ 51%]
+test_search_kb_uses_the_day13_hybrid_rag PASSED [ 54%]
+test_approved_ticket_is_created_as_the_token_user PASSED [ 58%]
+test_create_ticket_never_runs_without_explicit_approval[cb-approval_denied0] PASSED [ 61%]
+test_create_ticket_never_runs_without_explicit_approval[cb-approval_denied1] PASSED [ 64%]
+test_create_ticket_never_runs_without_explicit_approval[cb-approval_missing] PASSED [ 67%]
+test_create_ticket_never_runs_without_explicit_approval[None-approval_missing] PASSED [ 70%]
+test_audit_log_records_decisions_and_never_contains_tokens PASSED [ 74%]
+test_agent_over_mcp_blocks_a_denied_write_and_corrects_a_false_success_claim PASSED [ 77%]
+test_agent_over_mcp_compacts_conversation_with_tool_turns PASSED [ 80%]
+test_agent_cannot_call_a_tool_the_token_does_not_offer PASSED [ 83%]
+test_l5_checker_recognises_the_refusal_given_in_run_1 PASSED [ 87%]
+test_summary_prompt_keeps_completed_actions PASSED [ 90%]
+test_unavailable_tool_attempt_gets_a_plain_refusal PASSED [ 93%]
+test_checks_normalise_unicode_hyphens_and_quotes PASSED [ 96%]
+test_an_unanswered_approval_times_out_and_nothing_is_created PASSED [100%]
+
+============================== 31 passed in 6.71s ==============================
