@@ -123,4 +123,4 @@ Closing
 | Main lab | `.../lab_mcp_helpdesk/` | Completed - Pending Review |
 | Phase 3 | `.../phase3_multiagent/` | Completed - Pending Review |
 | Evidence | `Day-15/03-Evidence/` (phase folders, `evidence-index.md`) | Completed - Pending Review |
-| Google Doc | https://docs.google.com/document/d/1xOkLOeMpYu-AZ7HRDQE2c00fNIExHGxIWlqblJafJUE/edit (Sections 1–2 done) | In Progress |
+| Google Doc | https://docs.google.com/document/d/13oyXcc3VMQYSYhScQ3uk7EPUkKYUybHK8RJLOklQJQk/edit (complete: 11 sections, 38 embedded figures; the earlier Setup-only doc 1xOkLOeMpYu-… is superseded) | Completed - Pending Review |
