@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/vamsi/Documents/AI-Engineering-Training/Day-15/01-Code/day15-mcp-memory-multiagent/.venv/bin/python
+rootdir: /Users/vamsi/Documents/AI-Engineering-Training/Day-15/01-Code/day15-mcp-memory-multiagent
+configfile: pyproject.toml
+plugins: langsmith-0.16.2, anyio-4.16.0
+collecting ... collected 22 items
+
+test_calculator_is_exact[20 - 3.5 - 6.25-10.25] PASSED [  4%]
+test_calculator_is_exact[(3.5 + 6.25) / 20 * 100-48.75] PASSED [  9%]
+test_calculator_is_exact[60 * 4-240.0] PASSED [ 13%]
+test_calculator_is_exact[2 ^ 10-1024.0] PASSED [ 18%]
+test_calculator_is_exact[-3 + 5 % 3--1.0] PASSED [ 22%]
+test_calculator_never_executes_code_or_unbounded_work[__import__('os').system('ls')] PASSED [ 27%]
+test_calculator_never_executes_code_or_unbounded_work[open('x')] PASSED [ 31%]
+test_calculator_never_executes_code_or_unbounded_work[a + 1] PASSED [ 36%]
+test_calculator_never_executes_code_or_unbounded_work[2 ** 1000] PASSED [ 40%]
+test_calculator_never_executes_code_or_unbounded_work[1 / 0] PASSED [ 45%]
+test_calculator_never_executes_code_or_unbounded_work[] PASSED [ 50%]
+test_calculator_never_executes_code_or_unbounded_work[expr6] PASSED [ 54%]
+test_tools_return_json_and_errors_instead_of_raising PASSED [ 59%]
+test_research_only_question_uses_only_the_researcher PASSED [ 63%]
+test_math_only_question_uses_only_the_math_worker_with_the_real_calculator PASSED [ 68%]
+test_mixed_question_uses_researcher_then_math_and_passes_the_reports_back PASSED [ 72%]
+test_workers_receive_only_the_supervisor_instruction PASSED [ 77%]
+test_supervisor_stops_after_the_decision_limit PASSED [ 81%]
+test_single_agent_baseline_has_all_tools PASSED [ 86%]
+test_router_falls_back_when_the_structured_call_fails PASSED [ 90%]
+test_a_failing_team_run_keeps_the_partial_worker_selection_log PASSED [ 95%]
+test_supervisor_prompt_requires_finishing_once_reports_answer PASSED [100%]
+
+============================== 22 passed in 0.79s ==============================

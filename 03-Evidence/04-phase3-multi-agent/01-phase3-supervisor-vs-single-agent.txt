@@ -1,0 +1,16 @@
+== P1 [research-only] How far in advance do I have to request a two-week holiday?
+   MULTI  correct=False calls=7 tokens=5575+1187 time=Nones | BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': ''}}
+   SINGLE correct=True  calls=2 tokens=1518+204 time=4.31s | You need to submit the request **at least 21 calendar days before the first day of the two‑week holiday** (since it’s 5 + consecutive working days). 【HR-001】
+   routing as expected (researcher): False
+== P2 [math-only] An employee had 20 days of annual leave and has taken 3.5 days and then 6.25 days. How many days remain, and what percentage of the allowance has been used?
+   MULTI  correct=False calls=7 tokens=3139+1107 time=Nones | BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': ''}}
+   SINGLE correct=True  calls=4 tokens=2545+341 time=21.97s | **Remaining annual‑leave days:** 10.25 days **Percentage of the allowance used:** 48.75 % *Based on the Employee Leave Policy (HR‑001, Section 2 – Annual Leave), full‑time staff are entitled to 20 days of paid annual leave per cal
+   routing as expected (math): False
+== P3 [mixed] On a 7-hour business flight can I book premium economy, and what is the most I could claim for meals on a 4-day business trip?
+   MULTI  correct=False calls=6 tokens=4042+1463 time=Nones | BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': ''}}
+   SINGLE correct=True  calls=2 tokens=1597+316 time=14.48s | - **Premium‑economy on a 7‑hour flight:** Yes. HR‑003 states that premium‑economy may be booked for journeys of **6 hours or longer** (economy is required only for trips under 6 hours). - **Maximum meal reimbursement for a 4‑day t
+   routing as expected (researcher+math): False
+== totals over 3 prompts
+   multi  correct 0/3 | model calls 20 | tokens 12756+3757 | time 0 s
+   single correct 3/3 | model calls 8 | tokens 5660+861 | time 40.76 s
+   routing as expected: 0 / 3 | saved results/phase3/official-run.json

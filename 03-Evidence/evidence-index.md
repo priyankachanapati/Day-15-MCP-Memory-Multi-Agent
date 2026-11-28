@@ -73,3 +73,12 @@ generated for that session; the token is not visible in any image.
 The live capture of run 1 lost its first lines to terminal scrolling; file 01 shows them from the run's own log.
 An Inspector session was interrupted twice during UI automation (once by a dropped connection, once by an
 unanswered approval); those partial captures were discarded and every image above is from a completed session.
+
+## 04-phase3-multi-agent
+
+| File | Shows | Live / saved |
+|---|---|---|
+| `04-phase3-multi-agent/01-phase3-supervisor-vs-single-agent-live.png` (+ `01-phase3-supervisor-vs-single-agent.txt`) | Official run 1: every supervisor-team run failed with Groq 400 tool_use_failed (0/3); single agent 3/3, 8 calls, 5,660 + 861 tokens | live, real model |
+| `04-phase3-multi-agent/02-phase3-run-2-post-fix-live.png` (+ `.txt`) | Run 2 after fix 1: routing 3/3; team 2/3 (P2 looped on the math worker until the 6-decision limit); single 3/3. The command line scrolled out of view; the full output is in the `.txt` | live, real model |
+| `04-phase3-multi-agent/03-phase3-run-3-post-fix-live.png` (+ `.txt`) | Run 3 after fix 2: worker-selection log per step; team 3/3, routing as expected 1/3 (supervisor did some arithmetic itself); team 23 calls / 14,394 + 5,096 tokens / 108 s vs single 8 / 5,658 + 856 / 36 s | live, real model |
+| `04-phase3-multi-agent/04-phase3-tests.png` (+ `.txt`) | 22 Phase 3 tests passed | live |

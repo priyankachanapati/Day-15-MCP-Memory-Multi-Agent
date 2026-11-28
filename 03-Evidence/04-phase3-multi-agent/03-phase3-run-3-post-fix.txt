@@ -1,0 +1,29 @@
+== P1 [research-only] How far in advance do I have to request a two-week holiday?
+   supervisor step 1: -> researcher | Need the company's policy on holiday request notice periods.
+   researcher ran 1779 ms | tools: search_docs({"query": "notice period for requesting a two-week holiday"})
+   supervisor step 2: -> FINISH     | Researcher provided the required policy notice period.
+   MULTI  correct=True  calls=5 tokens=2854+946 time=4.7s | You must submit your two‑week holiday request at least 21 calendar days in advance, as required by HR‑001 (Employee Leave Policy, Section 2).
+   SINGLE correct=True  calls=2 tokens=1518+211 time=1.46s | You need to submit the request **at least 21 calendar days before the first day of the two‑week holiday** (since it’s 5 + consecutive working days). 【HR-001, Section 2 Annual Leave】
+   routing as expected (researcher): True
+== P2 [math-only] An employee had 20 days of annual leave and has taken 3.5 days and then 6.25 days. How many days remain, and what percentage of the allowance has been used?
+   supervisor step 1: -> researcher | We need the policy ID for annual leave to cite in the final answer.
+   researcher ran 8086 ms | tools: search_docs({"query": "standard annual leave entitlement calculation of )
+   supervisor step 2: -> math       | Need exact arithmetic for remaining days and percentage used.
+   math       ran 7063 ms | tools: calculate({"expression": "3.5 + 6.25"})
+   supervisor step 3: -> FINISH     | All required calculations and policy reference have been provided.
+   MULTI  correct=True  calls=10 tokens=6189+2278 time=50.54s | Based on Brightlake Systems’ HR‑001 Employee Leave Policy, you are entitled to 20 days of annual leave per year. You have taken a total of 9.75 days (3.5 + 6.25), leaving **10.25 days** remaining. This means you have used **48.75 
+   SINGLE correct=True  calls=4 tokens=2543+329 time=23.39s | **Remaining annual leave:** 10.25 days **Percentage of allowance used:** 48.75 % *Based on the Employee Leave Policy (HR‑001), full‑time staff are entitled to 20 days of paid annual leave per calendar year.*
+   routing as expected (math): False
+== P3 [mixed] On a 7-hour business flight can I book premium economy, and what is the most I could claim for meals on a 4-day business trip?
+   supervisor step 1: -> researcher | Need policy facts about flight class eligibility.
+   researcher ran 15199 ms | tools: search_docs({"query": "flight class eligibility business flights premium)
+   supervisor step 2: -> researcher | Need the meal reimbursement limit to answer the second part of the employee's question.
+   researcher ran 14175 ms | tools: search_docs({"query": "travel policy maximum meal reimbursement per day )
+   supervisor step 3: -> FINISH     | All required policy details have been provided by the researcher reports.
+   MULTI  correct=True  calls=8 tokens=5351+1872 time=53.14s | Yes, you may book premium economy on a 7‑hour business flight (HR‑003, section 4). For meals, the policy allows up to USD 60 per day, so for a 4‑day trip the maximum claim is USD 240 (HR‑003, section 5).
+   SINGLE correct=True  calls=2 tokens=1597+316 time=11.37s | - **Premium‑economy on a 7‑hour flight:** Yes. HR‑003 states that premium‑economy may be booked for journeys of **6 hours or longer** (economy is required only for trips under 6 hours). - **Maximum meal reimbursement for a 4‑day t
+   routing as expected (researcher+math): False
+== totals over 3 prompts
+   multi  correct 3/3 | model calls 23 | tokens 14394+5096 | time 108.38 s
+   single correct 3/3 | model calls 8 | tokens 5658+856 | time 36.22 s
+   routing as expected: 1 / 3 | saved results/phase3/run-3-post-fix/run.json

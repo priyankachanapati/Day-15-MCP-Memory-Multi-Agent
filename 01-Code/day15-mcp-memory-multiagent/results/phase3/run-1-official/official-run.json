@@ -1,0 +1,146 @@
+{
+  "utc": "2026-11-28T10:10:56+00:00",
+  "model": "openai/gpt-oss-120b",
+  "prompts": [
+    {
+      "id": "P1",
+      "kind": "research-only",
+      "prompt": "How far in advance do I have to request a two-week holiday?",
+      "expected_workers": [
+        "researcher"
+      ],
+      "multi": {
+        "error": "BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': ''}}",
+        "correct": false,
+        "usage": {
+          "model_calls": 7,
+          "prompt_tokens": 5575,
+          "completion_tokens": 1187
+        },
+        "seconds": null
+      },
+      "single": {
+        "answer": "You need to submit the request **at least\u202f21\u202fcalendar days before the first day of the two\u2011week holiday** (since it\u2019s 5\u202f+ consecutive working days).\u202f\u3010HR-001\u3011",
+        "tool_calls": [
+          {
+            "tool": "search_docs",
+            "args": {
+              "query": "two-week holiday request advance notice"
+            }
+          }
+        ],
+        "seconds": 4.31,
+        "usage": {
+          "model_calls": 2,
+          "prompt_tokens": 1518,
+          "completion_tokens": 204
+        },
+        "correct": true
+      },
+      "routing_as_expected": false
+    },
+    {
+      "id": "P2",
+      "kind": "math-only",
+      "prompt": "An employee had 20 days of annual leave and has taken 3.5 days and then 6.25 days. How many days remain, and what percentage of the allowance has been used?",
+      "expected_workers": [
+        "math"
+      ],
+      "multi": {
+        "error": "BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': ''}}",
+        "correct": false,
+        "usage": {
+          "model_calls": 7,
+          "prompt_tokens": 3139,
+          "completion_tokens": 1107
+        },
+        "seconds": null
+      },
+      "single": {
+        "answer": "**Remaining annual\u2011leave days:**\u202f10.25\u202fdays  \n**Percentage of the allowance used:**\u202f48.75\u202f%\n\n*Based on the Employee Leave Policy (HR\u2011001, Section\u202f2 \u2013 Annual Leave), full\u2011time staff are entitled to 20\u202fdays of paid annual leave per calendar year.*",
+        "tool_calls": [
+          {
+            "tool": "calculate",
+            "args": {
+              "expression": "20 - 3.5 - 6.25"
+            }
+          },
+          {
+            "tool": "calculate",
+            "args": {
+              "expression": "(3.5 + 6.25) / 20 * 100"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "args": {
+              "query": "annual leave allowance days remaining percentage used"
+            }
+          }
+        ],
+        "seconds": 21.97,
+        "usage": {
+          "model_calls": 4,
+          "prompt_tokens": 2545,
+          "completion_tokens": 341
+        },
+        "correct": true
+      },
+      "routing_as_expected": false
+    },
+    {
+      "id": "P3",
+      "kind": "mixed",
+      "prompt": "On a 7-hour business flight can I book premium economy, and what is the most I could claim for meals on a 4-day business trip?",
+      "expected_workers": [
+        "researcher",
+        "math"
+      ],
+      "multi": {
+        "error": "BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': ''}}",
+        "correct": false,
+        "usage": {
+          "model_calls": 6,
+          "prompt_tokens": 4042,
+          "completion_tokens": 1463
+        },
+        "seconds": null
+      },
+      "single": {
+        "answer": "- **Premium\u2011economy on a 7\u2011hour flight:** Yes.\u202fHR\u2011003 states that premium\u2011economy may be booked for journeys of **6\u202fhours or longer** (economy is required only for trips under 6\u202fhours).  \n\n- **Maximum meal reimbursement for a 4\u2011day trip:** Meals are reimbursed up to **USD\u202f60 per day** (HR\u2011003).  \n  \\[\n  60 \\times 4 = \\textbf{USD\u202f240}\n  \\]\n\n**Policy references:** HR\u2011003 (Business Travel \u2013 Flights and Accommodation; Business Travel \u2013 Meals).",
+        "tool_calls": [
+          {
+            "tool": "search_docs",
+            "args": {
+              "query": "premium economy business flight 7 hours booking policy"
+            }
+          }
+        ],
+        "seconds": 14.48,
+        "usage": {
+          "model_calls": 2,
+          "prompt_tokens": 1597,
+          "completion_tokens": 316
+        },
+        "correct": true
+      },
+      "routing_as_expected": false
+    }
+  ],
+  "totals": {
+    "multi": {
+      "model_calls": 20,
+      "prompt_tokens": 12756,
+      "completion_tokens": 3757,
+      "seconds": 0,
+      "correct": 0
+    },
+    "single": {
+      "model_calls": 8,
+      "prompt_tokens": 5660,
+      "completion_tokens": 861,
+      "seconds": 40.76,
+      "correct": 3
+    }
+  }
+}

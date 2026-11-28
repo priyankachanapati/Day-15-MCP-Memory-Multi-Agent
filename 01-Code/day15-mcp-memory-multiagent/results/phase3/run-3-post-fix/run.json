@@ -1,0 +1,302 @@
+{
+  "utc": "2026-11-28T10:17:47+00:00",
+  "model": "openai/gpt-oss-120b",
+  "prompts": [
+    {
+      "id": "P1",
+      "kind": "research-only",
+      "prompt": "How far in advance do I have to request a two-week holiday?",
+      "expected_workers": [
+        "researcher"
+      ],
+      "multi": {
+        "answer": "You must submit your two\u2011week holiday request at least 21 calendar days in advance, as required by HR\u2011001 (Employee Leave Policy, Section\u202f2).",
+        "log": [
+          {
+            "step": 1,
+            "node": "supervisor",
+            "decision": "researcher",
+            "reason": "Need the company's policy on holiday request notice periods.",
+            "instruction": "Search Brightlake Systems HR policy documents for the required notice period for requesting a two-week holiday. Provide the policy ID and the specific notice period (e.g., number of days or weeks in advance).",
+            "ms": 2061
+          },
+          {
+            "step": 1,
+            "node": "researcher",
+            "instruction": "Search Brightlake Systems HR policy documents for the required notice period for requesting a two-week holiday. Provide the policy ID and the specific notice period (e.g., number of days or weeks in advance).",
+            "tool_calls": [
+              {
+                "tool": "search_docs",
+                "args": {
+                  "query": "notice period for requesting a two-week holiday"
+                }
+              }
+            ],
+            "report": "**Policy ID:** HR-001 \u2013 *Employee Leave Policy*  \n\n**Section:** 2. Annual Leave  \n\n**Notice period for a two\u2011week (14\u2011day) holiday:**  \n- Employees must submit annual leave requests through the HR Portal **at least 21 calendar days in advance** when the request is for **5 or more consecutive working days**.  \n\n*Source:* HR\u2011001, Section\u202f2 (Annual Leave) \u2013 \u201cRequests for 5 or more consecutive working days must be submitted at least 21 calendar days in advance.\u201d",
+            "ms": 1779
+          },
+          {
+            "step": 2,
+            "node": "supervisor",
+            "decision": "FINISH",
+            "reason": "Researcher provided the required policy notice period.",
+            "instruction": "",
+            "ms": 855
+          }
+        ],
+        "workers_used": [
+          "researcher"
+        ],
+        "seconds": 4.7,
+        "usage": {
+          "model_calls": 5,
+          "prompt_tokens": 2854,
+          "completion_tokens": 946
+        },
+        "correct": true
+      },
+      "single": {
+        "answer": "You need to submit the request **at least\u202f21\u202fcalendar days before the first day of the two\u2011week holiday** (since it\u2019s 5\u202f+ consecutive working days).\u202f\u3010HR-001, Section\u202f2\u202fAnnual Leave\u3011",
+        "tool_calls": [
+          {
+            "tool": "search_docs",
+            "args": {
+              "query": "two-week holiday request advance notice"
+            }
+          }
+        ],
+        "seconds": 1.46,
+        "usage": {
+          "model_calls": 2,
+          "prompt_tokens": 1518,
+          "completion_tokens": 211
+        },
+        "correct": true
+      },
+      "routing_as_expected": true
+    },
+    {
+      "id": "P2",
+      "kind": "math-only",
+      "prompt": "An employee had 20 days of annual leave and has taken 3.5 days and then 6.25 days. How many days remain, and what percentage of the allowance has been used?",
+      "expected_workers": [
+        "math"
+      ],
+      "multi": {
+        "answer": "Based on Brightlake Systems\u2019 HR\u2011001 Employee Leave Policy, you are entitled to 20 days of annual leave per year. You have taken a total of 9.75 days (3.5\u202f+\u202f6.25), leaving **10.25 days** remaining. This means you have used **48.75\u202f%** of your annual leave allowance.",
+        "log": [
+          {
+            "step": 1,
+            "node": "supervisor",
+            "decision": "researcher",
+            "reason": "We need the policy ID for annual leave to cite in the final answer.",
+            "instruction": "Locate the Brightlake Systems HR policy that specifies the standard annual leave entitlement for employees, including the policy ID and any relevant details about calculation of leave usage.",
+            "ms": 2965
+          },
+          {
+            "step": 1,
+            "node": "researcher",
+            "instruction": "Locate the Brightlake Systems HR policy that specifies the standard annual leave entitlement for employees, including the policy ID and any relevant details about calculation of leave usage.",
+            "tool_calls": [
+              {
+                "tool": "search_docs",
+                "args": {
+                  "query": "standard annual leave entitlement calculation of leave usage"
+                }
+              }
+            ],
+            "report": "**Policy ID:** **HR\u2011001 \u2013 Employee Leave Policy**  \n\n**Relevant Sections & Details**\n\n| Section (as labeled in the policy) | Key Provision |\n|------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| **2. Annual Leave** (Introduction; 1. Purpose and Scope; 2. Annual Leave) | \u2022 Full\u2011time employees are entitled to **20 days of paid annual leave per calendar year**.<br>\u2022 Annual leave **accrues at 1.67 days per completed month of service** (i.e., 20\u202fdays \u00f7 12\u202fmonths). |\n| **2. Annual Leave** (continued \u2013 \u201c3. Carry\u2011Forward of Annual Leave\u201d) | \u2022 Up to **5 unused annual leave days may be carried forward** into the next calendar year.<br>\u2022 Carried\u2011forward days must be used by **31\u202fMarch** of the following year; otherwise they expire.<br>\u2022 Unused annual leave **cannot be exchanged for cash**, except as part of a final settlement when an employee leaves the company. |\n\n**Summary**\n\nThe Brightlake Systems HR policy that defines the standard annual leave entitlement is **HR\u2011001 \u2013 Employee Leave Policy**. It states that full\u2011time staff receive a base entitlement of **20 days per year**, which is earned progressively at **1.67 days each month** of service. The policy also outlines how any unused days may be carried forward (maximum 5 days) and the conditions under which they must be taken.",
+            "ms": 8086
+          },
+          {
+            "step": 2,
+            "node": "supervisor",
+            "decision": "math",
+            "reason": "Need exact arithmetic for remaining days and percentage used.",
+            "instruction": "Calculate the total leave taken by adding 3.5 days and 6.25 days. Then subtract that total from the entitlement of 20 days to find remaining days. Finally, compute the percentage of the entitlement used: (total taken / 20) * 100. Provide results with two decimal places.",
+            "ms": 16897
+          },
+          {
+            "step": 2,
+            "node": "math",
+            "instruction": "Calculate the total leave taken by adding 3.5 days and 6.25 days. Then subtract that total from the entitlement of 20 days to find remaining days. Finally, compute the percentage of the entitlement used: (total taken / 20) * 100. Provide results with two decimal places.",
+            "tool_calls": [
+              {
+                "tool": "calculate",
+                "args": {
+                  "expression": "3.5 + 6.25"
+                }
+              }
+            ],
+            "report": "**Calculations**\n\n1. **Total leave taken**  \n   \\(3.5 + 6.25 = 9.75\\) days  \n\n2. **Remaining leave**  \n   \\(20 - 9.75 = 10.25\\) days  \n\n3. **Percentage of entitlement used**  \n   \\(\\frac{9.75}{20} \\times 100 = 48.75\\%\\)\n\n**Results (rounded to two decimal places)**  \n- Total leave taken: **9.75 days**  \n- Remaining leave: **10.25 days**  \n- Percentage used: **48.75\u202f%**",
+            "ms": 7063
+          },
+          {
+            "step": 3,
+            "node": "supervisor",
+            "decision": "FINISH",
+            "reason": "All required calculations and policy reference have been provided.",
+            "instruction": "",
+            "ms": 15525
+          }
+        ],
+        "workers_used": [
+          "researcher",
+          "math"
+        ],
+        "seconds": 50.54,
+        "usage": {
+          "model_calls": 10,
+          "prompt_tokens": 6189,
+          "completion_tokens": 2278
+        },
+        "correct": true
+      },
+      "single": {
+        "answer": "**Remaining annual leave:**\u202f10.25\u202fdays  \n**Percentage of allowance used:**\u202f48.75\u202f%\n\n*Based on the Employee Leave Policy (HR\u2011001), full\u2011time staff are entitled to 20\u202fdays of paid annual leave per calendar year.*",
+        "tool_calls": [
+          {
+            "tool": "calculate",
+            "args": {
+              "expression": "20 - 3.5 - 6.25"
+            }
+          },
+          {
+            "tool": "calculate",
+            "args": {
+              "expression": "(3.5 + 6.25) / 20 * 100"
+            }
+          },
+          {
+            "tool": "search_docs",
+            "args": {
+              "query": "annual leave allowance days remaining policy"
+            }
+          }
+        ],
+        "seconds": 23.39,
+        "usage": {
+          "model_calls": 4,
+          "prompt_tokens": 2543,
+          "completion_tokens": 329
+        },
+        "correct": true
+      },
+      "routing_as_expected": false
+    },
+    {
+      "id": "P3",
+      "kind": "mixed",
+      "prompt": "On a 7-hour business flight can I book premium economy, and what is the most I could claim for meals on a 4-day business trip?",
+      "expected_workers": [
+        "researcher",
+        "math"
+      ],
+      "multi": {
+        "answer": "Yes, you may book premium economy on a 7\u2011hour business flight (HR\u2011003, section 4). For meals, the policy allows up to USD\u202f60 per day, so for a 4\u2011day trip the maximum claim is USD\u202f240 (HR\u2011003, section 5).",
+        "log": [
+          {
+            "step": 1,
+            "node": "supervisor",
+            "decision": "researcher",
+            "reason": "Need policy facts about flight class eligibility.",
+            "instruction": "Provide the Brightlake Systems travel policy details regarding flight class eligibility for business flights, including any rule about booking premium economy for flights of 7 hours duration. Also provide the policy ID.",
+            "ms": 9348
+          },
+          {
+            "step": 1,
+            "node": "researcher",
+            "instruction": "Provide the Brightlake Systems travel policy details regarding flight class eligibility for business flights, including any rule about booking premium economy for flights of 7 hours duration. Also provide the policy ID.",
+            "tool_calls": [
+              {
+                "tool": "search_docs",
+                "args": {
+                  "query": "flight class eligibility business flights premium economy 7 hours"
+                }
+              }
+            ],
+            "report": "**Brightlake Systems \u2013 Travel Policy (Flight Class Eligibility)**  \n\n- **Policy ID:** **HR\u2011003** \u2013 *Employee Reimbursement Policy*  \n- **Relevant Section:** **4. Business Travel \u2013 Flights and Accommodation**  \n\n**Policy Details**  \n\n1. **Economy Class Requirement** \u2013 All business\u2011travel flights must be booked in **economy class** when the journey duration is **under 6\u202fhours**.  \n\n2. **Premium Economy Eligibility** \u2013 **Premium economy** may be booked for any business\u2011travel flight whose duration is **6\u202fhours or longer**.  \n\n3. **Application to a 7\u2011hour Flight** \u2013 Because a 7\u2011hour flight exceeds the 6\u2011hour threshold, employees are permitted to book **premium economy** for that flight.  \n\nThese rules are stated verbatim in the \u201cBusiness Travel \u2013 Flights and Accommodation\u201d subsection of the Employee Reimbursement Policy (HR\u2011003).",
+            "ms": 15199
+          },
+          {
+            "step": 2,
+            "node": "supervisor",
+            "decision": "researcher",
+            "reason": "Need the meal reimbursement limit to answer the second part of the employee's question.",
+            "instruction": "Please locate the Brightlake Systems travel policy that specifies the maximum allowable meal reimbursement per day for business trips, and provide the per\u2011day amount and any total limit for a 4\u2011day trip, including the policy ID and section reference.",
+            "ms": 6928
+          },
+          {
+            "step": 2,
+            "node": "researcher",
+            "instruction": "Please locate the Brightlake Systems travel policy that specifies the maximum allowable meal reimbursement per day for business trips, and provide the per\u2011day amount and any total limit for a 4\u2011day trip, including the policy ID and section reference.",
+            "tool_calls": [
+              {
+                "tool": "search_docs",
+                "args": {
+                  "query": "travel policy maximum meal reimbursement per day business trips"
+                }
+              }
+            ],
+            "report": "**Policy ID:** HR\u2011003 \u2013 *Employee Reimbursement Policy*  \n**Section:** 5. Business Travel \u2013 Meals  \n\n**Maximum allowable meal reimbursement:**\u202fUSD\u202f60 per day.  \n\n**Total limit for a 4\u2011day trip:**\u202fThe policy does not set a separate aggregate cap; the daily limit of USD\u202f60 applies to each day of travel. Consequently, the maximum reimbursable amount for a 4\u2011day business trip would be the daily limit applied four times (no additional overall ceiling is specified).",
+            "ms": 14175
+          },
+          {
+            "step": 3,
+            "node": "supervisor",
+            "decision": "FINISH",
+            "reason": "All required policy details have been provided by the researcher reports.",
+            "instruction": "",
+            "ms": 7487
+          }
+        ],
+        "workers_used": [
+          "researcher",
+          "researcher"
+        ],
+        "seconds": 53.14,
+        "usage": {
+          "model_calls": 8,
+          "prompt_tokens": 5351,
+          "completion_tokens": 1872
+        },
+        "correct": true
+      },
+      "single": {
+        "answer": "- **Premium\u2011economy on a 7\u2011hour flight:** Yes.\u202fHR\u2011003 states that premium\u2011economy may be booked for journeys of **6\u202fhours or longer** (economy is required only for trips under 6\u202fhours).  \n\n- **Maximum meal reimbursement for a 4\u2011day trip:** Meals are reimbursed up to **USD\u202f60 per day** (HR\u2011003).  \n  \\[\n  60 \\times 4 = \\textbf{USD\u202f240}\n  \\]\n\n**Policy references:** HR\u2011003 (Business Travel \u2013 Flights and Accommodation; Business Travel \u2013 Meals).",
+        "tool_calls": [
+          {
+            "tool": "search_docs",
+            "args": {
+              "query": "premium economy business flight 7 hours booking policy"
+            }
+          }
+        ],
+        "seconds": 11.37,
+        "usage": {
+          "model_calls": 2,
+          "prompt_tokens": 1597,
+          "completion_tokens": 316
+        },
+        "correct": true
+      },
+      "routing_as_expected": false
+    }
+  ],
+  "totals": {
+    "multi": {
+      "model_calls": 23,
+      "prompt_tokens": 14394,
+      "completion_tokens": 5096,
+      "seconds": 108.38,
+      "correct": 3
+    },
+    "single": {
+      "model_calls": 8,
+      "prompt_tokens": 5658,
+      "completion_tokens": 856,
+      "seconds": 36.22,
+      "correct": 3
+    }
+  }
+}

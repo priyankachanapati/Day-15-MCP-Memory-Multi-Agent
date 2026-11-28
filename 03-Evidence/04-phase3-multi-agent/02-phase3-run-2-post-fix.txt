@@ -1,0 +1,37 @@
+== P1 [research-only] How far in advance do I have to request a two-week holiday?
+   supervisor step 1: -> researcher | Need the company policy on holiday request notice periods for a two-week holiday
+   researcher ran 1919 ms | tools: search_docs({"query": "holiday request two weeks advance days weeks"})
+   supervisor step 2: -> FINISH     | Researcher provided the relevant policy details needed to answer the question.
+   MULTI  correct=True  calls=4 tokens=2391+673 time=3.77s | According to HR‑001 (Employee Leave Policy), a two‑week holiday (more than 5 consecutive working days) must be requested at least 21 calendar days before the start date.
+   SINGLE correct=True  calls=2 tokens=1518+204 time=1.24s | You need to submit the request **at least 21 calendar days before the first day of the two‑week holiday** (since it’s 5 + consecutive working days). 【HR-001】
+   routing as expected (researcher): True
+== P2 [math-only] An employee had 20 days of annual leave and has taken 3.5 days and then 6.25 days. How many days remain, and what percentage of the allowance has been used?
+   supervisor step 1: -> math       | Arithmetic is required to determine the remaining days and usage percentage.
+   math       ran 2257 ms | tools: calculate({"expression": "20 - (3.5 + 6.25)"}), calculate({"expression": "((3.5 + 6.25) / 20) * 100"})
+   supervisor step 2: -> math       | Need arithmetic to compute remaining leave and usage percentage
+   math       ran 3630 ms | tools: calculate({"expression": "3.5 + 6.25"}), calculate({"expression": "20 - 9.75"}), calculate({"expression": "(9.75 / 20) * 100"})
+   supervisor step 3: -> math       | Need to compute remaining leave days and usage percentage.
+   math       ran 13337 ms | tools: calculate({"expression": "3.5 + 6.25"}), calculate({"expression": "20 - 9.75"}), calculate({"expression": "(9.75 / 20) * 100"})
+   supervisor step 4: -> math       | Need to compute remaining leave days and percentage used
+   math       ran 13239 ms | tools: calculate({"expression": "3.5 + 6.25"}), calculate({"expression": "20 - 9.75"}), calculate({"expression": "(9.75 / 20) * 100"})
+   supervisor step 5: -> math       | Arithmetic is required to answer the question
+   math       ran 10848 ms | tools: calculate({"expression": "3.5 + 6.25"}), calculate({"expression": "20 - 9.75"})
+   supervisor step 6: -> math       | Need to calculate remaining leave days and usage percentage
+   math       ran 13677 ms | tools: calculate({"expression": "3.5 + 6.25"}), calculate({"expression": "20 - 9.75"}), calculate({"expression": "(9.75 / 20) * 100"})
+   supervisor step 7: -> FINISH     | stopped: more than 6 supervisor decisions
+   MULTI  correct=False calls=28 tokens=11363+4906 time=94.56s | I could not finish within the step limit; the reports so far are incomplete.
+   SINGLE correct=True  calls=4 tokens=2543+331 time=21.76s | **Remaining annual‑leave days:** 10.25 days **Percentage of the allowance used:** 48.75 % *Based on the Employee Leave Policy (HR‑001), full‑time staff are entitled to 20 days of paid annual leave per calendar year.*
+   routing as expected (math): True
+== P3 [mixed] On a 7-hour business flight can I book premium economy, and what is the most I could claim for meals on a 4-day business trip?
+   supervisor step 1: -> researcher | We need the company policies on travel class eligibility and meal expense limits before answeri
+   researcher ran 16266 ms | tools: search_docs({"query": "premium economy business flight 7 hours travel cl)
+   supervisor step 2: -> math       | Need to calculate total meal claim for 4 days at $60 per day
+   math       ran 3582 ms | tools: calculate({"expression": "4 * 60"})
+   supervisor step 3: -> FINISH     | All needed information gathered from researcher and math workers
+   MULTI  correct=True  calls=7 tokens=3780+1488 time=37.97s | Yes, you may book premium economy on a 7‑hour business flight (Employee Reimbursement Policy HR‑003, Section 4). The maximum meal claim is USD 60 per day, so for a 4‑day trip you can claim up to USD 240 (HR‑003, Section 5).
+   SINGLE correct=True  calls=2 tokens=1595+291 time=12.05s | - **Premium‑economy on a 7‑hour flight:** Yes. HR‑003 states that premium economy may be booked for journeys **6 hours or longer** (section 4). 【HR-003】 - **Maximum meal claim for a 4‑day trip:** Meals are reimbursed up to **USD 6
+   routing as expected (researcher+math): True
+== totals over 3 prompts
+   multi  correct 2/3 | model calls 39 | tokens 17534+7067 | time 136.3 s
+   single correct 3/3 | model calls 8 | tokens 5656+826 | time 35.05 s
+   routing as expected: 3 / 3 | saved results/phase3/official-run.json
