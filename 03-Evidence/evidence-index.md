@@ -15,3 +15,4 @@ Each terminal screenshot has a `.txt` companion written by `tee` during the same
 | `00-setup/02-setup-vendor-sha256-verification.png` (+ `.txt`) | `scripts/verify_vendor.sh`: Day 12 (25), Day 13 (20), Day 14 (26) files PASS vs copy, original commit and original files; 71 files, none unlisted | live |
 | `00-setup/03-setup-day15-tests-and-ruff.png` (+ `.txt`) | `pytest -v tests/setup`: 22 passed; `ruff check .`: All checks passed | live |
 | `00-setup/04-setup-copied-day12-14-test-suites.png` (+ `.txt`) | Original Day 12–14 tests in the Day 15 env: 42 passed / 2 deselected; 81 passed / 1 skipped; 29 passed / 1 deselected; Day 14 official run record 12 files unchanged | live |
+| `00-setup/05-setup-github-private-repository.png` (+ `.txt`) | Setup commit `df21cf6`; `main...origin/main`; local HEAD = remote HEAD; repo visibility PRIVATE; 95 files on GitHub `main` | live |

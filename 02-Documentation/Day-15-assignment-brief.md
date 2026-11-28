@@ -75,7 +75,7 @@ Setup
 - [x] Original Day 12–14 tests re-run in the Day 15 env (`scripts/run_vendor_tests.sh`, all PASS)
 - [x] Setup tests (22) + ruff clean; evidence 01–04 captured
 - [ ] `.env` created by the user (GROQ key + two random MCP tokens); OK/FAIL key check
-- [ ] Private repo `Day-15-MCP-Memory-Multi-Agent` created, Setup committed and pushed
+- [x] Private repo `Day-15-MCP-Memory-Multi-Agent` created, Setup committed and pushed (`df21cf6`)
 - [ ] Google Doc created with the Setup section
 
 Phase 1 – MCP
