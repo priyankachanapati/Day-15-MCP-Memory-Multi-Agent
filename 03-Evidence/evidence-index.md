@@ -32,3 +32,19 @@ Inspector's local API token is not visible in any image.
 | `01-phase1-mcp/05-phase1-inspector-resource-policies.png` | Resource `docs://policies` (policy-catalogue, application/json) read via resources/read | live |
 | `01-phase1-mcp/06-phase1-inspector-cli-tools-list-and-call.png` (+ `.txt`) | Inspector CLI: tools/list (2 read-only tools) and tools/call search_docs (DEV-04): 3 relevant HR-002 chunks | live |
 | `01-phase1-mcp/07-phase1-claude-code-mcp-tool-call.png` (+ `.txt`) | Claude Code 2.1.332 with project `.mcp.json`: server `connected`, tool call `mcp__policy-docs__search_docs`, cited answer (HR-002 §6), matching server-side call log entry | live |
+
+## 02-phase2-memory
+
+Real-model runs (Groq openai/gpt-oss-120b, temperature 0) are official runs; their result files are hashed in
+`results/phase2/official-runs.sha256`. The key was read in place from the Day 14 `.env` via `DAY15_ENV_FILE`.
+
+| File | Shows | Live / saved |
+|---|---|---|
+| `02-phase2-memory/01-phase2-context-budget.png` (+ `.txt`) | Context budget per call: 263 + 703 + 919 + 113 + 162 + 3,000 + 1,024 = 6,184 tokens (4.7 % of 131,072, from the Groq models API); verification call estimated 1,936 vs API 1,794 prompt tokens (−7.9 %) | live, real model |
+| `02-phase2-memory/02-phase2-long-term-session-a-save.png` (+ `.txt`) | Session A, process 83015: agent calls save_memory twice (ThinkPad X1 Carbon; email over phone) | live, real model |
+| `02-phase2-memory/03-phase2-long-term-session-b-recall-new-process.png` (+ `.txt`) | Session B, new process 83079, empty short-term memory: both facts recalled (similarity 0.25, 0.21) and answered | live, real model |
+| `02-phase2-memory/04-phase2-short-term-summarisation-compaction.png` (+ `.txt`) | 5 turns, last 2 kept: 3 compactions with token counts and running summaries; VPN status answered from the summary; TCK-1077 warning lost in the 3rd summary (finding, fixed after the run) | live, real model |
+| `02-phase2-memory/05-phase2-memory-tests.png` (+ `.txt`) | 22 Phase 2 tests passed (incl. cross-process persistence, user isolation, secret refusal, 2 regression tests) | live |
+
+An earlier, identical budget run printed a wrong explanation line (it said the API counts more tokens, while the
+measured difference was −142); the wording was fixed and the run above (same numbers) is the official one.

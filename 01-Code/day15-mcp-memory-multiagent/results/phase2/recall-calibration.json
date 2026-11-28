@@ -1,0 +1,177 @@
+{
+  "model": "all-MiniLM-L6-v2 (ONNX, run locally via ChromaDB)",
+  "facts": [
+    "jsmith uses a ThinkPad X1 Carbon laptop.",
+    "jsmith prefers email updates instead of phone calls.",
+    "jsmith works in the Finance team."
+  ],
+  "rows": [
+    {
+      "question": "Which laptop model do I have?",
+      "expected": "jsmith uses a ThinkPad X1 Carbon laptop.",
+      "ranked": [
+        {
+          "fact": "jsmith uses a ThinkPad X1 Carbon laptop.",
+          "similarity": 0.4906
+        },
+        {
+          "fact": "jsmith prefers email updates instead of phone calls.",
+          "similarity": -0.0075
+        },
+        {
+          "fact": "jsmith works in the Finance team.",
+          "similarity": -0.0556
+        }
+      ]
+    },
+    {
+      "question": "Do I prefer email or phone updates?",
+      "expected": "jsmith prefers email updates instead of phone calls.",
+      "ranked": [
+        {
+          "fact": "jsmith prefers email updates instead of phone calls.",
+          "similarity": 0.5869
+        },
+        {
+          "fact": "jsmith uses a ThinkPad X1 Carbon laptop.",
+          "similarity": 0.0726
+        },
+        {
+          "fact": "jsmith works in the Finance team.",
+          "similarity": 0.0089
+        }
+      ]
+    },
+    {
+      "question": "Which laptop do I use and how do I like to be contacted?",
+      "expected": "jsmith uses a ThinkPad X1 Carbon laptop.",
+      "ranked": [
+        {
+          "fact": "jsmith uses a ThinkPad X1 Carbon laptop.",
+          "similarity": 0.4501
+        },
+        {
+          "fact": "jsmith prefers email updates instead of phone calls.",
+          "similarity": 0.1762
+        },
+        {
+          "fact": "jsmith works in the Finance team.",
+          "similarity": -0.005
+        }
+      ]
+    },
+    {
+      "question": "How should support contact me?",
+      "expected": "jsmith prefers email updates instead of phone calls.",
+      "ranked": [
+        {
+          "fact": "jsmith prefers email updates instead of phone calls.",
+          "similarity": 0.1704
+        },
+        {
+          "fact": "jsmith works in the Finance team.",
+          "similarity": 0.1156
+        },
+        {
+          "fact": "jsmith uses a ThinkPad X1 Carbon laptop.",
+          "similarity": 0.041
+        }
+      ]
+    },
+    {
+      "question": "What team am I in?",
+      "expected": "jsmith works in the Finance team.",
+      "ranked": [
+        {
+          "fact": "jsmith works in the Finance team.",
+          "similarity": 0.1159
+        },
+        {
+          "fact": "jsmith uses a ThinkPad X1 Carbon laptop.",
+          "similarity": -0.0411
+        },
+        {
+          "fact": "jsmith prefers email updates instead of phone calls.",
+          "similarity": -0.1153
+        }
+      ]
+    },
+    {
+      "question": "What is the capital of Peru?",
+      "expected": null,
+      "ranked": [
+        {
+          "fact": "jsmith uses a ThinkPad X1 Carbon laptop.",
+          "similarity": 0.0751
+        },
+        {
+          "fact": "jsmith works in the Finance team.",
+          "similarity": -0.0136
+        },
+        {
+          "fact": "jsmith prefers email updates instead of phone calls.",
+          "similarity": -0.0292
+        }
+      ]
+    },
+    {
+      "question": "Reset my VPN password",
+      "expected": null,
+      "ranked": [
+        {
+          "fact": "jsmith uses a ThinkPad X1 Carbon laptop.",
+          "similarity": -0.0206
+        },
+        {
+          "fact": "jsmith prefers email updates instead of phone calls.",
+          "similarity": -0.0322
+        },
+        {
+          "fact": "jsmith works in the Finance team.",
+          "similarity": -0.0405
+        }
+      ]
+    },
+    {
+      "question": "Is ticket TCK-1042 resolved?",
+      "expected": null,
+      "ranked": [
+        {
+          "fact": "jsmith prefers email updates instead of phone calls.",
+          "similarity": 0.0982
+        },
+        {
+          "fact": "jsmith works in the Finance team.",
+          "similarity": 0.0826
+        },
+        {
+          "fact": "jsmith uses a ThinkPad X1 Carbon laptop.",
+          "similarity": 0.0032
+        }
+      ]
+    }
+  ],
+  "by_threshold": [
+    {
+      "threshold": 0.1,
+      "related_recalled": "5/5",
+      "unrelated_with_a_recall": "0/3"
+    },
+    {
+      "threshold": 0.15,
+      "related_recalled": "4/5",
+      "unrelated_with_a_recall": "0/3"
+    },
+    {
+      "threshold": 0.2,
+      "related_recalled": "3/5",
+      "unrelated_with_a_recall": "0/3"
+    },
+    {
+      "threshold": 0.3,
+      "related_recalled": "3/5",
+      "unrelated_with_a_recall": "0/3"
+    }
+  ],
+  "chosen_threshold": 0.15
+}

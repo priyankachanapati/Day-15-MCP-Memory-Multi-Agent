@@ -1,0 +1,9 @@
+== session 'ltm-session-a' | process id 83015 | user jsmith | short-term: last 4 turns + running summary | long-term: ChromaDB .memory-demo (0 stored facts at start)
+-- turn 1: USER: Hi, I am jsmith. Please remember that my laptop is a ThinkPad X1 Carbon and that I prefer email updates rather than phone calls.
+   tool call: save_memory {"fact":"jsmith uses a ThinkPad X1 Carbon."} -> ok
+   tool call: save_memory {"fact":"jsmith prefers email updates over phone calls."} -> ok
+   saved to long-term memory: 'jsmith uses a ThinkPad X1 Carbon.'
+   saved to long-term memory: 'jsmith prefers email updates over phone calls.'
+   ASSISTANT (answered, 3 model calls, 2615+173 tokens):
+      Got it! I’ve noted that you use a ThinkPad X1 Carbon and prefer email updates. Let me know if you need any assistance.
+== totals: agent 3 calls, 2615+173 tokens; summarizer 0 calls, 0+0 tokens | saved results/phase2/ltm-session-a.json

@@ -1,0 +1,59 @@
+{
+  "name": "ltm-session-a",
+  "utc": "2026-11-28T08:44:00+00:00",
+  "pid": 83015,
+  "user": "jsmith",
+  "model": "openai/gpt-oss-120b",
+  "max_turns": 4,
+  "max_tokens": 3000,
+  "store": ".memory-demo",
+  "turns": [
+    {
+      "user_message": "Hi, I am jsmith. Please remember that my laptop is a ThinkPad X1 Carbon and that I prefer email updates rather than phone calls.",
+      "answer": "Got it! I\u2019ve noted that you use a ThinkPad\u202fX1\u202fCarbon and prefer email updates. Let me know if you need any assistance.",
+      "outcome": "answered",
+      "steps": 3,
+      "tool_calls": [
+        {
+          "step": 1,
+          "tool": "save_memory",
+          "arguments": "{\"fact\":\"jsmith uses a ThinkPad X1 Carbon.\"}",
+          "status": "ok"
+        },
+        {
+          "step": 2,
+          "tool": "save_memory",
+          "arguments": "{\"fact\":\"jsmith prefers email updates over phone calls.\"}",
+          "status": "ok"
+        }
+      ],
+      "recalled": [],
+      "saved_memories": [
+        "jsmith uses a ThinkPad X1 Carbon.",
+        "jsmith prefers email updates over phone calls."
+      ],
+      "corrected": false,
+      "compaction": null,
+      "prompt_tokens_estimate": 939,
+      "usage": {
+        "model_calls": 3,
+        "prompt_tokens": 2615,
+        "completion_tokens": 173
+      },
+      "seconds": 2.32
+    }
+  ],
+  "final_summary": "",
+  "compactions": [],
+  "agent_usage": {
+    "model_calls": 3,
+    "prompt_tokens": 2615,
+    "completion_tokens": 173
+  },
+  "summarizer_usage": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "stored_facts_at_end": 2
+}

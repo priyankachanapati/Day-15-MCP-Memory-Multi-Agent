@@ -1,0 +1,59 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "context_window": 131072,
+  "context_window_source": "Groq models API (models.list)",
+  "encoding": "o200k_harmony",
+  "components": [
+    {
+      "component": "System prompt (rules + memory rules)",
+      "tokens": 263,
+      "note": "fixed, every call"
+    },
+    {
+      "component": "Tool schemas (5 tools, JSON)",
+      "tokens": 703,
+      "note": "fixed, every call"
+    },
+    {
+      "component": "Retrieved chunks (search_kb result, Day 13 hybrid, 4 chunks)",
+      "tokens": 919,
+      "note": "measured for DEV-04 (4 chunks)"
+    },
+    {
+      "component": "Long-term memories (k=3)",
+      "tokens": 113,
+      "note": "injected into the system prompt"
+    },
+    {
+      "component": "Running summary",
+      "tokens": 162,
+      "note": "limit 120 words"
+    },
+    {
+      "component": "Conversation history (last 4 turns)",
+      "tokens": 3000,
+      "note": "upper limit; compaction keeps it below this"
+    },
+    {
+      "component": "Reserved for the model's output",
+      "tokens": 1024,
+      "note": "max_completion_tokens"
+    }
+  ],
+  "total_budgeted": 6184,
+  "share_of_window": 0.0472,
+  "settings": {
+    "max_turns": 4,
+    "max_history_tokens": 3000,
+    "summary_words": 120,
+    "recall_k": 3,
+    "max_output": 1024
+  },
+  "verification": {
+    "estimated_prompt_tokens": 1936,
+    "api_prompt_tokens": 1794,
+    "difference": -142,
+    "difference_pct": -7.9,
+    "note": "estimate is above the API count, so the budget is conservative: tiktoken counts the JSON dump of the tool schemas, while the server renders tools in a more compact format"
+  }
+}

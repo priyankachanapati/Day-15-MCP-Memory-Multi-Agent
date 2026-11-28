@@ -1,0 +1,7 @@
+== session 'ltm-session-b' | process id 83079 | user jsmith | short-term: last 4 turns + running summary | long-term: ChromaDB .memory-demo (2 stored facts at start)
+-- turn 1: USER: Which laptop do I use, and how do I like to be contacted?
+   recalled from long-term memory: 'jsmith uses a ThinkPad X1 Carbon.' (similarity 0.2546)
+   recalled from long-term memory: 'jsmith prefers email updates over phone calls.' (similarity 0.2079)
+   ASSISTANT (answered, 1 model calls, 896+89 tokens):
+      You use a ThinkPad X1 Carbon, and you prefer to receive updates by email rather than by phone.
+== totals: agent 1 calls, 896+89 tokens; summarizer 0 calls, 0+0 tokens | saved results/phase2/ltm-session-b.json

@@ -1,0 +1,12 @@
+Model openai/gpt-oss-120b | context window 131,072 tokens (Groq models API (models.list)) | encoding o200k_harmony
+Component                                                       Tokens  Note
+System prompt (rules + memory rules)                               263  fixed, every call
+Tool schemas (5 tools, JSON)                                       703  fixed, every call
+Retrieved chunks (search_kb result, Day 13 hybrid, 4 chunks)       919  measured for DEV-04 (4 chunks)
+Long-term memories (k=3)                                           113  injected into the system prompt
+Running summary                                                    162  limit 120 words
+Conversation history (last 4 turns)                               3000  upper limit; compaction keeps it below this
+Reserved for the model's output                                   1024  max_completion_tokens
+TOTAL budgeted per call                                           6184  = 4.7% of the window, 124,888 tokens headroom
+Verification call: estimated 1936 prompt tokens, API reported 1794 (difference -142, -7.9%) - estimate is above the API count, so the budget is conservative: tiktoken counts the JSON dump of the tool schemas, while the server renders tools in a more compact format
+saved results/phase2/context-budget.json

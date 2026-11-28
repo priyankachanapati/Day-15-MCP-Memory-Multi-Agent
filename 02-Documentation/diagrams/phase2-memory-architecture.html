@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}text{font-family:Arial,Helvetica,sans-serif}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="1000" height="470" fill="#fff"/>
+<text x="500" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Phase 2 – What the agent sends on every call, and where memory comes from</text>
+<!-- context window -->
+<rect x="330" y="50" width="340" height="400" rx="10" fill="#f6f8fb" stroke="#4a6fa5" stroke-width="2"/>
+<text x="500" y="76" text-anchor="middle" font-size="15" font-weight="bold">Context window of one model call</text>
+<text x="500" y="94" text-anchor="middle" font-size="12">gpt-oss-120b: 131,072 tokens · budget ≈ 6,184 (4.7%)</text>
+<g font-size="13">
+<rect x="350" y="106" width="300" height="34" rx="5" fill="#fff" stroke="#4a6fa5"/><text x="500" y="128" text-anchor="middle">System prompt: rules · 263</text>
+<rect x="350" y="146" width="300" height="34" rx="5" fill="#fdf6ec" stroke="#b07b2c"/><text x="500" y="168" text-anchor="middle">+ recalled long-term memories · ≈113</text>
+<rect x="350" y="186" width="300" height="34" rx="5" fill="#f3faf0" stroke="#4a8a3a"/><text x="500" y="208" text-anchor="middle">+ running summary of old turns · ≈162</text>
+<rect x="350" y="226" width="300" height="34" rx="5" fill="#fff" stroke="#4a6fa5"/><text x="500" y="248" text-anchor="middle">Tool schemas · 703</text>
+<rect x="350" y="266" width="300" height="34" rx="5" fill="#f3faf0" stroke="#4a8a3a"/><text x="500" y="288" text-anchor="middle">Last N turns verbatim · ≤ 3,000</text>
+<rect x="350" y="306" width="300" height="34" rx="5" fill="#fff" stroke="#4a6fa5"/><text x="500" y="328" text-anchor="middle">Tool results, e.g. retrieved chunks · ≈919</text>
+<rect x="350" y="346" width="300" height="34" rx="5" fill="#fff" stroke="#4a6fa5"/><text x="500" y="368" text-anchor="middle">New user message</text>
+<rect x="350" y="386" width="300" height="34" rx="5" fill="#eee" stroke="#888" stroke-dasharray="4,3"/><text x="500" y="408" text-anchor="middle">Reserved for the reply · 1,024</text>
+</g>
+<!-- long-term -->
+<rect x="20" y="110" width="270" height="170" rx="10" fill="#fdf6ec" stroke="#b07b2c" stroke-width="2"/>
+<text x="155" y="136" text-anchor="middle" font-size="15" font-weight="bold">Long-term memory</text>
+<text x="155" y="158" text-anchor="middle" font-size="12">ChromaDB (persistent, survives restarts)</text>
+<text x="155" y="178" text-anchor="middle" font-size="12">MiniLM embeddings · cosine · per-user filter</text>
+<text x="155" y="198" text-anchor="middle" font-size="12">recall top 3, similarity ≥ 0.15</text>
+<text x="155" y="218" text-anchor="middle" font-size="12">save_memory tool (model decides)</text>
+<text x="155" y="238" text-anchor="middle" font-size="12">secret-like facts refused · de-duplicated</text>
+<line x1="290" y1="163" x2="348" y2="163" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="155" y="268" text-anchor="middle" font-size="11" fill="#666">recalled before every turn</text>
+<!-- short-term -->
+<rect x="710" y="150" width="270" height="200" rx="10" fill="#f3faf0" stroke="#4a8a3a" stroke-width="2"/>
+<text x="845" y="176" text-anchor="middle" font-size="15" font-weight="bold">Short-term memory</text>
+<text x="845" y="198" text-anchor="middle" font-size="12">last N whole turns kept verbatim</text>
+<text x="845" y="218" text-anchor="middle" font-size="12">after each turn: if &gt; N turns or</text>
+<text x="845" y="236" text-anchor="middle" font-size="12">history &gt; 3,000 tokens → fold the</text>
+<text x="845" y="254" text-anchor="middle" font-size="12">oldest turns into the running summary</text>
+<text x="845" y="272" text-anchor="middle" font-size="12">(LLM summarizer: previous summary +</text>
+<text x="845" y="290" text-anchor="middle" font-size="12">folded transcript → new summary)</text>
+<text x="845" y="318" text-anchor="middle" font-size="11" fill="#666">tool call + result never split</text>
+<line x1="710" y1="203" x2="652" y2="203" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="710" y1="283" x2="652" y2="283" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="845" y="395" text-anchor="middle" font-size="12" fill="#333">Model weights hold general knowledge only;</text>
+<text x="845" y="413" text-anchor="middle" font-size="12" fill="#333">the API is stateless, so the app re-sends</text>
+<text x="845" y="431" text-anchor="middle" font-size="12" fill="#333">everything the model should "remember".</text>
+</svg></body></html>
