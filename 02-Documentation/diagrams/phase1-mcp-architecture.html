@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}text{font-family:Arial,Helvetica,sans-serif}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+<rect width="1000" height="430" fill="#fff"/>
+<text x="500" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">Phase 1 – MCP host, client and the policy-docs server (stdio)</text>
+<!-- hosts -->
+<rect x="20" y="60" width="270" height="150" rx="10" fill="#eef3fb" stroke="#4a6fa5" stroke-width="2"/>
+<text x="155" y="88" text-anchor="middle" font-size="16" font-weight="bold">Host: Claude Code 2.1.332</text>
+<text x="155" y="110" text-anchor="middle" font-size="13">model decides which tool to call</text>
+<rect x="45" y="125" width="220" height="62" rx="8" fill="#fff" stroke="#4a6fa5"/>
+<text x="155" y="150" text-anchor="middle" font-size="14" font-weight="bold">MCP client</text>
+<text x="155" y="170" text-anchor="middle" font-size="12">config: project .mcp.json</text>
+<rect x="20" y="240" width="270" height="150" rx="10" fill="#eef3fb" stroke="#4a6fa5" stroke-width="2"/>
+<text x="155" y="268" text-anchor="middle" font-size="16" font-weight="bold">Host: MCP Inspector 2.17.0</text>
+<text x="155" y="290" text-anchor="middle" font-size="13">developer test UI and CLI</text>
+<rect x="45" y="305" width="220" height="62" rx="8" fill="#fff" stroke="#4a6fa5"/>
+<text x="155" y="330" text-anchor="middle" font-size="14" font-weight="bold">MCP client</text>
+<text x="155" y="350" text-anchor="middle" font-size="12">web UI / --cli</text>
+<!-- transport -->
+<line x1="265" y1="156" x2="410" y2="215" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="265" y1="336" x2="410" y2="245" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="335" y="150" text-anchor="middle" font-size="11" fill="#333">stdio · JSON-RPC 2.0</text>
+<text x="335" y="345" text-anchor="middle" font-size="11" fill="#333">stdio · JSON-RPC 2.0</text>
+<!-- server -->
+<rect x="410" y="60" width="290" height="330" rx="10" fill="#f3faf0" stroke="#4a8a3a" stroke-width="2"/>
+<text x="555" y="88" text-anchor="middle" font-size="16" font-weight="bold">MCP server: policy-docs (FastMCP)</text>
+<text x="555" y="108" text-anchor="middle" font-size="12">phase1_mcp/docs_server.py</text>
+<rect x="430" y="122" width="250" height="56" rx="7" fill="#fff" stroke="#4a8a3a"/>
+<text x="555" y="144" text-anchor="middle" font-size="13" font-weight="bold">Tool: search_docs(query, top_k)</text>
+<text x="555" y="164" text-anchor="middle" font-size="12">read-only · query 1–500 chars · top_k 1–8</text>
+<rect x="430" y="188" width="250" height="56" rx="7" fill="#fff" stroke="#4a8a3a"/>
+<text x="555" y="210" text-anchor="middle" font-size="13" font-weight="bold">Tool: get_policy(policy_id)</text>
+<text x="555" y="230" text-anchor="middle" font-size="12">read-only · id like HR-001, validated</text>
+<rect x="430" y="254" width="250" height="56" rx="7" fill="#fff" stroke="#4a8a3a"/>
+<text x="555" y="276" text-anchor="middle" font-size="13" font-weight="bold">Resource: docs://policies</text>
+<text x="555" y="296" text-anchor="middle" font-size="12">JSON catalogue (application/json)</text>
+<text x="555" y="335" text-anchor="middle" font-size="12">call log → results/phase1/</text>
+<text x="555" y="353" text-anchor="middle" font-size="12">docs-server-calls.jsonl (stderr for logs,</text>
+<text x="555" y="371" text-anchor="middle" font-size="12">stdout reserved for protocol)</text>
+<!-- retriever -->
+<line x1="680" y1="180" x2="745" y2="180" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="745" y="60" width="235" height="330" rx="10" fill="#fdf6ec" stroke="#b07b2c" stroke-width="2"/>
+<text x="862" y="88" text-anchor="middle" font-size="16" font-weight="bold">Day 12 retriever</text>
+<text x="862" y="108" text-anchor="middle" font-size="11">copy of commit b366fc8 (SHA-256 checked)</text>
+<rect x="765" y="125" width="195" height="48" rx="7" fill="#fff" stroke="#b07b2c"/>
+<text x="862" y="154" text-anchor="middle" font-size="13">all-MiniLM-L6-v2 (local ONNX)</text>
+<rect x="765" y="183" width="195" height="48" rx="7" fill="#fff" stroke="#b07b2c"/>
+<text x="862" y="212" text-anchor="middle" font-size="13">ChromaDB, cosine, top-k</text>
+<rect x="765" y="241" width="195" height="48" rx="7" fill="#fff" stroke="#b07b2c"/>
+<text x="862" y="270" text-anchor="middle" font-size="13">relevance threshold 0.25</text>
+<text x="862" y="325" text-anchor="middle" font-size="12">6 policies, 800/150 chunks</text>
+<text x="862" y="343" text-anchor="middle" font-size="12">index: .chroma-phase1/</text>
+</svg></body></html>
