@@ -2,7 +2,7 @@
 
 **Date assigned:** 2026-11-28
 **Due date:** not stated in the assignment text provided
-**Status:** In Progress (Setup completed – pending review; Phases 1–3 and the main lab not started)
+**Status:** Completed - Pending Review (not submitted)
 
 > Status definitions: see `MASTER_INSTRUCTIONS.md` §7. Use **Submitted** only after the user confirms actual submission.
 > The user confirmed that the AI07 assignment (not the earlier FS07 one) is the one to follow.
@@ -74,39 +74,39 @@ Setup
 - [x] Day 12/13/14 code copied verbatim + SHA-256 manifests + `scripts/verify_vendor.sh` (all PASS)
 - [x] Original Day 12–14 tests re-run in the Day 15 env (`scripts/run_vendor_tests.sh`, all PASS)
 - [x] Setup tests (22) + ruff clean; evidence 01–04 captured
-- [ ] `.env` created by the user (GROQ key + two random MCP tokens); OK/FAIL key check
+- [x] Groq key read in place from the Day 14 `.env` via `DAY15_ENV_FILE` (never copied); OK/FAIL check: OK. MCP tokens generated per run
 - [x] Private repo `Day-15-MCP-Memory-Multi-Agent` created, Setup committed and pushed (`df21cf6`)
 - [x] Google Doc created with the Setup section (Drive: "Day 15 – AI07 MCP, Memory & Multi-Agent Systems – Project Documentation", 5 figures)
 
 Phase 1 – MCP
-- [ ] MCP architecture notes · [ ] FastMCP server: `search_docs(query)` (Day 12 retriever) · [ ] 2nd tool + 1 resource
-- [ ] Tests (in-memory client) · [ ] MCP Inspector evidence · [ ] Claude Code via project `.mcp.json` evidence
+- [x] MCP architecture notes · [x] FastMCP server: `search_docs(query)` (Day 12 retriever) · [x] 2nd tool + 1 resource
+- [x] Tests (in-memory client) · [x] MCP Inspector evidence · [x] Claude Code via project `.mcp.json` evidence
 
 Phase 2 – Memory
-- [ ] Context window vs weights note · [ ] Context budget (system prompt, tool schemas, chunks, history)
-- [ ] Short-term memory (last N + running summary) · [ ] Long-term memory (ChromaDB similarity)
-- [ ] Integrated into the Day 14 agent · [ ] Tests: summarisation, retention, cross-process persistence
+- [x] Context window vs weights note · [x] Context budget (system prompt, tool schemas, chunks, history)
+- [x] Short-term memory (last N + running summary) · [x] Long-term memory (ChromaDB similarity)
+- [x] Integrated into the Day 14 agent · [x] Tests: summarisation, retention, cross-process persistence
 
 Main lab – MCP helpdesk
-- [ ] Server: `search_kb` (Day 13 hybrid), `get_ticket`, `create_ticket` (approval required)
-- [ ] Input validation, bearer-token authentication, least-privilege scopes
-- [ ] Day 14 agent as MCP client · [ ] Conversation compaction
-- [ ] Tests incl. read-only token cannot call `create_ticket`; no write without approval
-- [ ] MCP Inspector screenshots + memory test evidence
+- [x] Server: `search_kb` (Day 13 hybrid), `get_ticket`, `create_ticket` (approval required)
+- [x] Input validation, bearer-token authentication, least-privilege scopes
+- [x] Day 14 agent as MCP client · [x] Conversation compaction
+- [x] Tests incl. read-only token cannot call `create_ticket`; no write without approval
+- [x] MCP Inspector screenshots + memory test evidence
 
 Phase 3 – Multi-agent
-- [ ] Architecture notes (supervisor, swarm/handoffs, hierarchical) · [ ] LangGraph supervisor + researcher + math
-- [ ] 3 prompts with worker-selection log · [ ] Single- vs multi-agent trade-offs (measured)
+- [x] Architecture notes (supervisor, swarm/handoffs, hierarchical) · [x] LangGraph supervisor + researcher + math
+- [x] 3 prompts with worker-selection log · [x] Single- vs multi-agent trade-offs (measured)
 
 Closing
-- [ ] Knowledge-check prep · [ ] Learning-objective mapping · [ ] Conclusion · [ ] `DAILY_PROGRESS.md` · [ ] Final verification
+- [x] Knowledge-check prep · [x] Learning-objective mapping · [x] Conclusion · [x] `DAILY_PROGRESS.md` · [x] Final verification
 
 ## 6. Dependencies & Missing Information
 
 | Item | Type | Resolution |
 |------|------|------------|
 | Rubric weights / pass mark | Missing info | RESOLVED: none provided; not invented (D5) |
-| `.env` (Groq key, MCP tokens) for Day 15 | Dependency | PENDING: user creates it from `.env.example` |
+| `.env` (Groq key, MCP tokens) for Day 15 | Dependency | RESOLVED: key read in place from the Day 14 `.env` (DAY15_ENV_FILE); MCP tokens generated per run |
 | `mcp` 2.x renamed FastMCP → MCPServer | Dependency | RESOLVED: pinned `mcp<2` (1.30.0) to use FastMCP as the brief states |
 | Reranker for `search_kb` | Decision | RESOLVED (D3): hybrid BM25 + RRF, no reranker, no torch |
 | MCP client | Decision | RESOLVED (D4): Claude Code, project-scoped `.mcp.json`; Claude Desktop config untouched |
@@ -118,9 +118,9 @@ Closing
 | Deliverable | Location | Status |
 |-------------|----------|--------|
 | Setup | `Day-15/01-Code/day15-mcp-memory-multiagent/` (`vendor/`, `scripts/`, `tests/setup/`) | Completed - Pending Review |
-| Phase 1 | `.../phase1_mcp/` | Not Started |
-| Phase 2 | `.../phase2_memory/` | Not Started |
-| Main lab | `.../lab_mcp_helpdesk/` | Not Started |
-| Phase 3 | `.../phase3_multiagent/` | Not Started |
-| Evidence | `Day-15/03-Evidence/` (phase folders, `evidence-index.md`) | In Progress |
+| Phase 1 | `.../phase1_mcp/` | Completed - Pending Review |
+| Phase 2 | `.../phase2_memory/` | Completed - Pending Review |
+| Main lab | `.../lab_mcp_helpdesk/` | Completed - Pending Review |
+| Phase 3 | `.../phase3_multiagent/` | Completed - Pending Review |
+| Evidence | `Day-15/03-Evidence/` (phase folders, `evidence-index.md`) | Completed - Pending Review |
 | Google Doc | https://docs.google.com/document/d/1xOkLOeMpYu-AZ7HRDQE2c00fNIExHGxIWlqblJafJUE/edit (Sections 1–2 done) | In Progress |

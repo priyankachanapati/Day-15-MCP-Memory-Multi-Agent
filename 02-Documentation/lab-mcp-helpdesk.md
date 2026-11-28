@@ -67,4 +67,4 @@ unanswered approval after 120 s and treats it as "no approval" (test added).
 
 ## Tests
 
-`tests/lab/test_helpdesk_server.py`: 19 test functions, 31 cases, real HTTP server in-process, no LLM.
+`tests/lab/test_helpdesk_server.py`: 20 test functions, 31 cases, real HTTP server in-process, no LLM.

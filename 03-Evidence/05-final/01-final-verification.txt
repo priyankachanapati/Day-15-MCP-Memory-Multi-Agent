@@ -1,0 +1,22 @@
+== 1. Copied Day 12-14 code (SHA-256 vs original commits)
+RESULT: ALL VENDOR CHECKS PASSED
+== 2. Frozen real-model results (SHA-256)
+   OK   results/phase2/official-runs.sha256 (8 files)
+   OK   results/lab/run-1-official/official-run-1.sha256 (3 files)
+   OK   results/lab/run-2-post-fix/run-2.sha256 (3 files)
+   OK   results/phase3/run-1-official/official-run-1.sha256 (2 files)
+   OK   results/phase3/run-2-post-fix/run-2.sha256 (2 files)
+   OK   results/phase3/run-3-post-fix/run-3.sha256 (2 files)
+== 3. Day 15 tests (offline)
+112 passed in 8.34s
+== 4. Original Day 12-14 tests in the Day 15 environment
+42 passed, 2 deselected in 1.47s
+81 passed, 1 skipped in 6.21s
+29 passed, 1 deselected in 6.42s
+PASS (12 files unchanged)
+RESULT: ALL COPIED TEST SUITES PASSED
+== 5. Lint
+All checks passed!
+30 files already formatted
+
+FINAL VERIFICATION: ALL CHECKS PASSED
