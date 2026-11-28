@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "policy-docs": {
+      "type": "stdio",
+      "command": ".venv/bin/python",
+      "args": ["-m", "phase1_mcp.docs_server"]
+    }
+  }
+}

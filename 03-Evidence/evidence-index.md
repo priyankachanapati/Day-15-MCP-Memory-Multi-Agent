@@ -16,3 +16,19 @@ Each terminal screenshot has a `.txt` companion written by `tee` during the same
 | `00-setup/03-setup-day15-tests-and-ruff.png` (+ `.txt`) | `pytest -v tests/setup`: 22 passed; `ruff check .`: All checks passed | live |
 | `00-setup/04-setup-copied-day12-14-test-suites.png` (+ `.txt`) | Original Day 12–14 tests in the Day 15 env: 42 passed / 2 deselected; 81 passed / 1 skipped; 29 passed / 1 deselected; Day 14 official run record 12 files unchanged | live |
 | `00-setup/05-setup-github-private-repository.png` (+ `.txt`) | Setup commit `df21cf6`; `main...origin/main`; local HEAD = remote HEAD; repo visibility PRIVATE; 95 files on GitHub `main` | live |
+
+## 01-phase1-mcp
+
+Browser screenshots (01–05) are full-page captures of the real MCP Inspector 2.17.0 web UI, driven by Playwright
+(headless Chromium) against the real stdio server; no browser-control tool was available in the session. The
+Inspector's local API token is not visible in any image.
+
+| File | Shows | Live / saved |
+|---|---|---|
+| `01-phase1-mcp/01-phase1-inspector-connected-stdio.png` | Inspector connected to `policy-docs` over STDIO, protocol MCP 2025-11-25; tools/list, resources/list OK in the protocol log | live |
+| `01-phase1-mcp/02-phase1-inspector-search-docs-result.png` | `search_docs` (READ-ONLY, IDEMPOTENT) with DEV-01; 4 HR-001/HR-002 chunks with similarities 0.47–0.40 | live |
+| `01-phase1-mcp/03-phase1-inspector-get-policy-result.png` | `get_policy` IT-001 returns the full Password and Account Security Policy | live |
+| `01-phase1-mcp/04-phase1-inspector-get-policy-invalid-id.png` | `get_policy` HR-999: server-side validation error "unknown policy_id" (Run #2 ERROR) | live |
+| `01-phase1-mcp/05-phase1-inspector-resource-policies.png` | Resource `docs://policies` (policy-catalogue, application/json) read via resources/read | live |
+| `01-phase1-mcp/06-phase1-inspector-cli-tools-list-and-call.png` (+ `.txt`) | Inspector CLI: tools/list (2 read-only tools) and tools/call search_docs (DEV-04): 3 relevant HR-002 chunks | live |
+| `01-phase1-mcp/07-phase1-claude-code-mcp-tool-call.png` (+ `.txt`) | Claude Code 2.1.332 with project `.mcp.json`: server `connected`, tool call `mcp__policy-docs__search_docs`, cited answer (HR-002 §6), matching server-side call log entry | live |

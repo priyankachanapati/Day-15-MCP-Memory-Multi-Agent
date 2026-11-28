@@ -1,0 +1,7 @@
+{"utc": "2026-11-28T08:18:28+00:00", "tool": "search_docs", "arguments": {"query": "How far in advance do I have to request a two-week holiday?", "top_k": 2}, "status": "ok", "ms": 122.6, "top": ["HR-001-CH05", "HR-001-CH04"]}
+{"utc": "2026-11-28T08:20:33+00:00", "tool": "search_docs", "arguments": {"query": "How far in advance do I have to request a two-week holiday?", "top_k": 4}, "status": "ok", "ms": 149.8, "top": ["HR-001-CH05", "HR-001-CH04", "HR-002-CH02", "HR-001-CH02"]}
+{"utc": "2026-11-28T08:20:40+00:00", "tool": "get_policy", "arguments": {"policy_id": "IT-001"}, "status": "ok", "ms": 2.9, "chars": 1885}
+{"utc": "2026-11-28T08:20:44+00:00", "tool": "get_policy", "arguments": {"policy_id": "HR-999"}, "status": "invalid_input", "ms": 0.1, "error": "unknown policy_id HR-999; read docs://policies for the list"}
+{"utc": "2026-11-28T08:21:20+00:00", "tool": "search_docs", "arguments": {"query": "Can I use public Wi-Fi when working from home, and do I always need the VPN?", "top_k": 3}, "status": "ok", "ms": 81.9, "top": ["HR-002-CH03", "HR-002-CH04", "HR-002-CH02"]}
+{"utc": "2026-11-28T08:22:13+00:00", "tool": "search_docs", "arguments": {"query": "IT Service Desk internal extension number", "top_k": 4}, "status": "ok", "ms": 84.4, "top": ["IT-002-CH03", "IT-001-CH03", "IT-002-CH01", "IT-002-CH02"]}
+{"utc": "2026-11-28T08:22:40+00:00", "tool": "search_docs", "arguments": {"query": "public Wi-Fi remote work VPN required", "top_k": 4}, "status": "ok", "ms": 78.4, "top": ["HR-002-CH03", "HR-002-CH04", "HR-002-CH02", "HR-002-CH01"]}

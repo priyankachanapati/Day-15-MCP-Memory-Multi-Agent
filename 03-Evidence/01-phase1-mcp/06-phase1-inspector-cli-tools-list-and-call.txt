@@ -1,0 +1,3 @@
+{"name":"search_docs","readOnly":true,"required":["query"]}
+{"name":"get_policy","readOnly":true,"required":["policy_id"]}
+{"query":"Can I use public Wi-Fi when working from home, and do I always need the VPN?","has_relevant_context":true,"results":[{"rank":1,"chunk_id":"HR-002-CH03","section":"5. Core Working Hours; 6. Home Workspace and Security","similarity":0.6373,"relevant":true},{"rank":2,"chunk_id":"HR-002-CH04","section":"7. Internet Allowance; 8. Working From Another Country; 9. Contact","similarity":0.5512,"relevant":true},{"rank":3,"chunk_id":"HR-002-CH02","section":"3. Number of Work-From-Home Days; 4. Requesting Work-From-Home Days","similarity":0.352,"relevant":true}]}

@@ -1,0 +1,18 @@
+== Claude Code 2.1.332 | MCP servers at session start:
+{"name":"policy-docs","status":"connected","source":"dynamic"}
+== Tool calls made by Claude Code:
+{"tool":"ToolSearch","input":{"query":"select:mcp__policy-docs__search_docs"}}
+{"tool":"mcp__policy-docs__search_docs","input":{"query":"public Wi-Fi remote work VPN required","top_k":4}}
+== Final answer:
+**Yes to both: you can use public Wi-Fi, but only through the company VPN, and you must use the VPN at all times when working from home.**
+
+From **HR-002 – Work-From-Home Policy, §6 "Home Workspace and Security"** (best match, chunk `HR-002-CH03`, similarity 0.627):
+
+- **VPN:** "Employees must connect to company systems through the company VPN **at all times** when working from home." So yes, you always need it, whatever network you're on.
+- **Public Wi-Fi:** "Use of public Wi-Fi networks for work is permitted **only when connected through the company VPN**." Public Wi-Fi without the VPN is not allowed for work.
+
+The same section also says you must work from a quiet, private space where nobody can see or overhear confidential information. That matters if you're on public Wi-Fi somewhere like a café.
+
+**Source:** policy **HR-002**, §6. All 4 results from `search_docs` came from HR-002 and were above the 0.25 relevance threshold. The policy is a synthetic sample for training.
+== Server-side call log (new entries in results/phase1/docs-server-calls.jsonl):
+{"utc": "2026-11-28T08:22:40+00:00", "tool": "search_docs", "arguments": {"query": "public Wi-Fi remote work VPN required", "top_k": 4}, "status": "ok", "ms": 78.4, "top": ["HR-002-CH03", "HR-002-CH04", "HR-002-CH02", "HR-002-CH01"]}
