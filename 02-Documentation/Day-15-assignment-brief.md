@@ -76,7 +76,7 @@ Setup
 - [x] Setup tests (22) + ruff clean; evidence 01–04 captured
 - [ ] `.env` created by the user (GROQ key + two random MCP tokens); OK/FAIL key check
 - [x] Private repo `Day-15-MCP-Memory-Multi-Agent` created, Setup committed and pushed (`df21cf6`)
-- [ ] Google Doc created with the Setup section
+- [x] Google Doc created with the Setup section (Drive: "Day 15 – AI07 MCP, Memory & Multi-Agent Systems – Project Documentation", 5 figures)
 
 Phase 1 – MCP
 - [ ] MCP architecture notes · [ ] FastMCP server: `search_docs(query)` (Day 12 retriever) · [ ] 2nd tool + 1 resource
@@ -123,4 +123,4 @@ Closing
 | Main lab | `.../lab_mcp_helpdesk/` | Not Started |
 | Phase 3 | `.../phase3_multiagent/` | Not Started |
 | Evidence | `Day-15/03-Evidence/` (phase folders, `evidence-index.md`) | In Progress |
-| Google Doc | Drive: "Day 15 – AI07 MCP, Memory & Multi-Agent Systems – Project Documentation" | In Progress |
+| Google Doc | https://docs.google.com/document/d/1xOkLOeMpYu-AZ7HRDQE2c00fNIExHGxIWlqblJafJUE/edit (Sections 1–2 done) | In Progress |
