@@ -1,0 +1,20 @@
+# Direct dependencies of the Day 15 project (AI07: MCP, Memory & Multi-Agent Systems).
+# Lock:  uv pip compile requirements.in -c constraints/day13-day14-environments.txt -o requirements.txt
+
+# --- Reused Day 12-14 code (same pins as before) ---
+chromadb==1.5.9          # vector DB + local ONNX all-MiniLM-L6-v2 embeddings (Day 12 retriever, long-term memory)
+groq==1.7.0              # Groq LLM client (openai/gpt-oss-120b)
+python-dotenv==1.2.4     # loads .env
+rank-bm25                # Day 13 BM25 for hybrid (BM25 + RRF) search_kb - no reranker, so no torch
+pydantic                 # Day 14 typed tool schemas
+langgraph                # Day 14 Activity 2 / Day 15 Phase 3 supervisor
+langchain-core
+langchain-groq
+
+# --- New for Day 15 ---
+mcp<2                    # official MCP Python SDK, 1.x line: mcp.server.fastmcp.FastMCP as the brief requires (2.x renamed it MCPServer)
+tiktoken                 # token counting for the context-budget calculation (Phase 2)
+
+# --- Development / testing ---
+pytest==9.2.0
+ruff==0.17.6

@@ -1,0 +1,25 @@
+[project]
+name = "day15-mcp-memory-multiagent"
+version = "0.1.0"
+description = "Day 15 (AI07): MCP servers, agent memory and a multi-agent supervisor built on the Day 12-14 RAG and helpdesk code"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+# vendor/ holds byte-identical copies of Days 12-14 (verified by scripts/verify_vendor.sh) and is never edited or re-linted.
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# vendor/rag provides the Day 12 `src` and Day 13 `rag_v2` packages; vendor/helpdesk provides Day 14 `lab_it_helpdesk`.
+pythonpath = ["vendor/rag", "vendor/helpdesk", "."]
+markers = [
+    "live: calls the real Groq API (deselected by default)",
+    "integration: Day 12 copied tests that call the real Groq API (deselected by default)",
+]
+addopts = "-m 'not live and not integration'"
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/vamsi/Documents/AI-Engineering-Training/Day-15/01-Code/day15-mcp-memory-multiagent/.venv/bin/python
+rootdir: /Users/vamsi/Documents/AI-Engineering-Training/Day-15/01-Code/day15-mcp-memory-multiagent
+configfile: pyproject.toml
+plugins: langsmith-0.16.2, anyio-4.16.0
+collecting ... collected 22 items
+
+tests/setup/test_environment.py::test_vendor_copies_match_manifest[day12-b366fc8.sha256] PASSED [  4%]
+tests/setup/test_environment.py::test_vendor_copies_match_manifest[day13-7862f39.sha256] PASSED [  9%]
+tests/setup/test_environment.py::test_vendor_copies_match_manifest[day14-ef4f1fa.sha256] PASSED [ 13%]
+tests/setup/test_environment.py::test_vendor_has_no_unlisted_files PASSED [ 18%]
+tests/setup/test_environment.py::test_copied_packages_import_unchanged PASSED [ 22%]
+tests/setup/test_environment.py::test_mcp_sdk_is_1x_with_fastmcp_auth_and_elicitation PASSED [ 27%]
+tests/setup/test_environment.py::test_tiktoken_has_gpt_oss_encoding PASSED [ 31%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[mcp] PASSED [ 36%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[chromadb] PASSED [ 40%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[groq] PASSED [ 45%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[langgraph] PASSED [ 50%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[langchain-core] PASSED [ 54%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[langchain-groq] PASSED [ 59%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[pydantic] PASSED [ 63%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[rank-bm25] PASSED [ 68%]
+tests/setup/test_environment.py::test_installed_version_matches_lock[tiktoken] PASSED [ 72%]
+tests/setup/test_environment.py::test_shared_packages_keep_day12_to_14_versions[chromadb-1.5.9] PASSED [ 77%]
+tests/setup/test_environment.py::test_shared_packages_keep_day12_to_14_versions[groq-1.7.0] PASSED [ 81%]
+tests/setup/test_environment.py::test_shared_packages_keep_day12_to_14_versions[langgraph-1.2.24] PASSED [ 86%]
+tests/setup/test_environment.py::test_shared_packages_keep_day12_to_14_versions[pydantic-2.14.4] PASSED [ 90%]
+tests/setup/test_environment.py::test_no_reranker_dependencies_installed PASSED [ 95%]
+tests/setup/test_environment.py::test_env_example_has_placeholders_only PASSED [100%]
+
+============================== 22 passed in 0.49s ==============================
+All checks passed!

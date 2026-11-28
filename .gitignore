@@ -1,0 +1,13 @@
+.DS_Store
+**/.venv/
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+*.pyc
+# local vector indexes, memory stores and LLM caches (rebuilt on demand)
+**/.chroma*/
+**/.memory*/
+**/llm-cache/

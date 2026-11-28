@@ -1,0 +1,16 @@
+== Day 12 RAG v1 tests (vendor/rag/tests)
+..........................................                               [100%]
+42 passed, 2 deselected in 1.52s
+
+== Day 13 RAG v2 tests, copied subset (vendor/rag/tests_v2)
+..........                                                               [100%]
+81 passed, 1 skipped in 6.18s
+
+== Day 14 helpdesk lab tests (vendor/helpdesk/tests/lab)
+.............................                                            [100%]
+29 passed, 1 deselected in 6.39s
+
+== Day 14 official run 1 record (original project, read-only: shasum -c results/lab/official-run-1.sha256)
+PASS (12 files unchanged)
+
+RESULT: ALL COPIED TEST SUITES PASSED

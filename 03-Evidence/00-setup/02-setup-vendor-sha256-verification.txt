@@ -1,0 +1,16 @@
+== Day 12 RAG v1  (vendor/day12-b366fc8.sha256, 25 files, origin commit b366fc8)
+   [1] vendor copy      PASS
+   [2] original commit  PASS
+   [3] original files   PASS
+== Day 13 RAG v2  (vendor/day13-7862f39.sha256, 20 files, origin commit 7862f39)
+   [1] vendor copy      PASS
+   [2] original commit  PASS
+   [3] original files   PASS
+== Day 14 helpdesk  (vendor/day14-ef4f1fa.sha256, 26 files, origin commit ef4f1fa)
+   [1] vendor copy      PASS
+   [2] original commit  PASS
+   [3] original files   PASS
+== [4] unlisted files in vendor/
+   PASS (71 files, all listed)
+
+RESULT: ALL VENDOR CHECKS PASSED
